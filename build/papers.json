@@ -45,7 +45,9 @@
   ],
   "pdf": "miller-sahni-strulov-shlain-2026-consumers-inertia.pdf",
   "abstract": "Are consumers aware of their future inertia? We run a field experiment that offers over a million readers of a European newspaper auto-renewing or auto-canceling contracts. Many consumers are inert yet most anticipate and account for their inertia: though offering auto-renewing contracts benefits the firm in the short-term, it lowers subscriptions take-up by 35% and total subscribers by 23% over 20 months. Inertia's impact on market outcomes depends on consumers' overall awareness of it, which is often ignored by the literature, firms, and policy makers. In our context, consumer sophistication limits the firm from exploiting their behavioral limitations.",
-  "appendix_pdf": "miller-sahni-strulov-shlain-2026-consumers-inertia-appendix.pdf"
+  "appendix_pdf": "miller-sahni-strulov-shlain-2026-consumers-inertia-appendix.pdf",
+  "fulltext": true,
+  "appendix_fulltext": true
  },
  {
   "slug": "choice-architecture-privacy-valuations",

@@ -15,6 +15,7 @@ const links=(p,pre)=>{const a=[];
   if(p.pdf) a.push(`<a href="${pre}pdf/${p.pdf}">PDF</a>`);
   if(p.fulltext) a.push(`<a href="${pre}${p.slug}/fulltext.html">Full text (HTML)</a>`);
   if(p.appendix_pdf) a.push(`<a href="${pre}pdf/${p.appendix_pdf}">Supplemental appendix (PDF)</a>`);
+  if(p.appendix_fulltext) a.push(`<a href="${pre}${p.slug}/appendix.html">Appendix (HTML)</a>`);
   if(p.alt_pdf) a.push(`<a href="${pre}pdf/${p.alt_pdf.file}">PDF: ${e(p.alt_pdf.label)}</a>`);
   if(p.doi) a.push(`<a href="https://doi.org/${p.doi}">Published version (DOI)</a>`); else if(p.publisher_url) a.push(`<a href="${p.publisher_url}">Published version</a>`);
   for(const l of p.other_links||[]) a.push(`<a href="${l.url}">${e(l.label)}</a>`);
@@ -30,7 +31,7 @@ for(const p of papers){
   const url=`${BASE}${p.slug}/`, m=[['citation_title',p.title],...p.authors.map(a=>['citation_author',a]),['citation_publication_date',p.date],
     [p.status==='conditionally accepted'?'citation_technical_report_institution':'citation_journal_title',p.status==='conditionally accepted'?'University of Chicago Booth School of Business':p.venue],
     ['citation_volume',p.volume],['citation_issue',p.issue],['citation_firstpage',p.firstpage],['citation_lastpage',p.lastpage],['citation_doi',p.doi],
-    ['citation_abstract_html_url',url],['citation_pdf_url',p.pdf&&`${BASE}pdf/${p.pdf}`]].filter(x=>x[1]);
+    ['citation_abstract_html_url',url],['citation_fulltext_html_url',p.fulltext&&`${url}fulltext.html`],['citation_pdf_url',p.pdf&&`${BASE}pdf/${p.pdf}`]].filter(x=>x[1]);
   const ld={'@context':'https://schema.org','@type':'ScholarlyArticle',headline:p.title,author:p.authors.map(n=>({'@type':'Person',name:n})),datePublished:String(p.date).replace(/\//g,'-'),
     isPartOf:{'@type':'Periodical',name:p.venue},abstract:p.abstract,url,...(p.doi?{sameAs:`https://doi.org/${p.doi}`}:{})};
   const head=m.map(([k,v])=>`<meta name="${k}" content="${e(v)}">`).join('\n')+`\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>\n`;
@@ -49,7 +50,7 @@ const idx=`<h1>Research papers — ${ME}</h1>
 <p class="meta">${p.authors.map(e).join(', ')}</p><p class="meta"><em>${e(cite(p))}</em>${p.note?' '+e(p.note):''}</p>
 <p class="links">${links(p,'')}</p><p class="abs">${e(p.abstract)}</p></section>`).join('\n');
 fs.writeFileSync(path.join(out,'index.html'),page(`Research papers | ${ME}`,`Research papers by ${ME}: abstracts, citation details, PDFs and full text.`,BASE,'',idx));
-const today=new Date().toISOString().slice(0,10), urls=[BASE,...papers.flatMap(p=>[`${BASE}${p.slug}/`,p.fulltext&&`${BASE}${p.slug}/fulltext.html`,p.pdf&&`${BASE}pdf/${p.pdf}`,p.appendix_pdf&&`${BASE}pdf/${p.appendix_pdf}`,p.alt_pdf&&`${BASE}pdf/${p.alt_pdf.file}`])].filter(Boolean);
+const today=new Date().toISOString().slice(0,10), urls=[BASE,...papers.flatMap(p=>[`${BASE}${p.slug}/`,p.fulltext&&`${BASE}${p.slug}/fulltext.html`,p.appendix_fulltext&&`${BASE}${p.slug}/appendix.html`,p.pdf&&`${BASE}pdf/${p.pdf}`,p.appendix_pdf&&`${BASE}pdf/${p.appendix_pdf}`,p.alt_pdf&&`${BASE}pdf/${p.alt_pdf.file}`])].filter(Boolean);
 fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out,'llms.txt'),`# ${ME} — research papers\n\n> Research archive of ${ME}, University of Chicago Booth School of Business: behavioral economics of firms and consumers, pricing, heuristics, inertia, privacy, redistribution. Homepage: ${HOME}\n\n## Papers\n\n`+papers.map(p=>`- [${p.title}](${BASE}${p.slug}/): ${p.authors.join(', ')}. ${cite(p)}${p.pdf?` PDF: ${BASE}pdf/${p.pdf}`:''}\n  ${p.abstract}`).join('\n\n')+'\n');
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
