@@ -51,7 +51,7 @@ for (const name of ['addtab', 'addfig']) {
 tex = inline(tex, dir);
 tex = tex.replace(/\\externaldocument\{[^}]*\}/g, '').replace(/\\processdelayedfloats/g, '');
 // stargazer-style tables: empty "$" cells start display math in pandoc and swallow the table; \\[-1.8ex] is spacing only
-tex = tex.replace(/\$\$(?=\s*(&|\\\\))/g, '').replace(/\\\\\[-?[\d.]+ex\]/g, '').replace(/@\{\\extracolsep\{[^}]*\}\}/g, '');
+tex = tex.replace(/\$\$(?=\s*(&|\\\\))/g, '').replace(/\\\\\[-?[\d.]+(ex|em|pt)\]/g, '\\\\').replace(/@\{\\extracolsep\{[^}]*\}\}/g, '');
 // unwrap sizing boxes pandoc drops, and \text{} used outside math in table headers
 for (const [cmd, nargs] of [['resizebox', 2], ['scalebox', 1]]) for (;;) {
   const i = tex.indexOf('\\' + cmd + '{'); if (i < 0) break;
@@ -121,6 +121,8 @@ const imgFor = f => {
   if (/\.pdf$/i.test(src)) { execFileSync('pdftocairo', ['-png', '-singlefile', '-r', '130', src, path.join(imgDir, name)]); nimg++; return `img/${name}.png`; }
   const ext = path.extname(src).toLowerCase(); fs.copyFileSync(src, path.join(imgDir, name + ext)); nimg++; return `img/${name}${ext}`;
 };
+// \includegraphics{{"./figures/name with spaces"}.pdf} and {{./figures/a.b}.pdf} -> plain path
+tex = tex.replace(/(\\includegraphics(?:\[[^\]]*\])?)\{\{"?([^"}]+)"?\}(\.[A-Za-z]+)?\}/g, '$1{$2$3}');
 tex = tex.replace(/\\includegraphics(\[[^\]]*\])?\{([^}]+)\}/g, (m, o, f) => { const r = imgFor(f); return r ? `\\includegraphics{${r}}` : `\\textit{[Figure not available in the HTML conversion: see the PDF.]}`; });
 
 // --- pandoc
@@ -132,6 +134,7 @@ const bib = arg('bib'); if (bib) pargs.push('--citeproc', '--bibliography', bib,
 pargs.push('__fulltext_tmp.tex');
 try { execFileSync('pandoc', pargs, {cwd: dir, stdio: ['ignore', 'inherit', 'pipe']}); } catch (e) { console.error(String(e.stderr)); throw e; }
 let body = fs.readFileSync(path.join(dir, '__out.html'), 'utf8');
+body = body.replace(/<tr[^>]*>\s*(?:<t[dh][^>]*>\s*<\/t[dh]>\s*)+<\/tr>\s*/g, '');   // drop spacing-only table rows
 { // pandoc's heading depth varies by document: make top-level sections <h2>
   const lv = [...body.matchAll(/<h([1-6]) id=/g)].map(m => +m[1]), d = lv.length ? Math.min(...lv) - 2 : 0;
   if (d) body = body.replace(/<(\/?)h([1-6])(?=[ >])/g, (m, c, n) => (+n === 1 || (+n === 2 && !c && false)) ? m : '<' + c + 'h' + Math.max(2, Math.min(6, +n - d)));
