@@ -14,6 +14,7 @@ const cite=p=>{let s=p.venue; if(p.status!=='published') s=(p.status==='forthcom
 const links=(p,pre)=>{const a=[];
   if(p.pdf) a.push(`<a href="${pre}pdf/${p.pdf}">PDF</a>`);
   if(p.fulltext) a.push(`<a href="${pre}${p.slug}/fulltext.html">Full text (HTML)</a>`);
+  if(p.appendix_pdf) a.push(`<a href="${pre}pdf/${p.appendix_pdf}">Supplemental appendix (PDF)</a>`);
   if(p.alt_pdf) a.push(`<a href="${pre}pdf/${p.alt_pdf.file}">PDF: ${e(p.alt_pdf.label)}</a>`);
   if(p.doi) a.push(`<a href="https://doi.org/${p.doi}">Published version (DOI)</a>`); else if(p.publisher_url) a.push(`<a href="${p.publisher_url}">Published version</a>`);
   for(const l of p.other_links||[]) a.push(`<a href="${l.url}">${e(l.label)}</a>`);
@@ -48,7 +49,7 @@ const idx=`<h1>Research papers — ${ME}</h1>
 <p class="meta">${p.authors.map(e).join(', ')}</p><p class="meta"><em>${e(cite(p))}</em>${p.note?' '+e(p.note):''}</p>
 <p class="links">${links(p,'')}</p><p class="abs">${e(p.abstract)}</p></section>`).join('\n');
 fs.writeFileSync(path.join(out,'index.html'),page(`Research papers | ${ME}`,`Research papers by ${ME}: abstracts, citation details, PDFs and full text.`,BASE,'',idx));
-const today=new Date().toISOString().slice(0,10), urls=[BASE,...papers.flatMap(p=>[`${BASE}${p.slug}/`,p.fulltext&&`${BASE}${p.slug}/fulltext.html`,p.pdf&&`${BASE}pdf/${p.pdf}`,p.alt_pdf&&`${BASE}pdf/${p.alt_pdf.file}`])].filter(Boolean);
+const today=new Date().toISOString().slice(0,10), urls=[BASE,...papers.flatMap(p=>[`${BASE}${p.slug}/`,p.fulltext&&`${BASE}${p.slug}/fulltext.html`,p.pdf&&`${BASE}pdf/${p.pdf}`,p.appendix_pdf&&`${BASE}pdf/${p.appendix_pdf}`,p.alt_pdf&&`${BASE}pdf/${p.alt_pdf.file}`])].filter(Boolean);
 fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(out,'llms.txt'),`# ${ME} — research papers\n\n> Research archive of ${ME}, University of Chicago Booth School of Business: behavioral economics of firms and consumers, pricing, heuristics, inertia, privacy, redistribution. Homepage: ${HOME}\n\n## Papers\n\n`+papers.map(p=>`- [${p.title}](${BASE}${p.slug}/): ${p.authors.join(', ')}. ${cite(p)}${p.pdf?` PDF: ${BASE}pdf/${p.pdf}`:''}\n  ${p.abstract}`).join('\n\n')+'\n');
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
