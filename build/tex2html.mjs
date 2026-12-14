@@ -14,7 +14,7 @@ fs.mkdirSync(imgDir, {recursive: true});
 const refs = {};
 for (const a of (arg('aux') || '').split(',').filter(Boolean)) {
   const t = fs.readFileSync(path.join(dir, a), 'utf8');
-  for (const m of t.matchAll(/\\newlabel\{([^}]+)\}\{\{((?:[^{}]|\{[^{}]*\})*)\}/g)) if (!(m[1] in refs)) refs[m[1]] = m[2].replace(/[{}]/g, '');
+  for (const m of t.matchAll(/\\newlabel\{([^}]+)\}\{\{((?:[^{}]|\{[^{}]*\})*)\}/g)) if (!(m[1] in refs)) refs[m[1]] = m[2].replace(/[{}]/g, '').replace(/~/g, ' ').replace(/\\[a-zA-Z]+ ?/g, '');
 }
 // --- helpers
 const stripComments = s => s.replace(/(^|[^\\])%.*$/gm, '$1');
@@ -24,7 +24,31 @@ const inline = (s, base, depth = 0) => depth > 5 ? s : s.replace(/\\(?:input|inc
   console.warn('missing input:', f); return `\\textbf{[Table or section omitted in the HTML conversion: see the PDF.]}`;
 });
 
-let tex = inline(stripComments(fs.readFileSync(path.join(dir, texName), 'utf8')), dir);
+let tex = stripComments(fs.readFileSync(path.join(dir, texName), 'utf8'));
+// expand the house macros \addtab[w]{file}{caption}{notes} / \addfig[w]{file}{caption}{notes} into plain floats
+for (const name of ['addtab', 'addfig']) {
+  const def = tex.indexOf('\\newenvironment{' + name + '}'); if (def < 0) continue;
+  const doc = tex.indexOf('\\begin{document}'), pm = tex.slice(def, doc).match(/\\(?:input|includegraphics)(?:\[[^\]]*\])?\{([^#}]*)#2\}/), prefix = pm ? pm[1] : '';
+  let head = tex.slice(0, doc), rest = tex.slice(doc), out = '', i = 0;
+  const re = new RegExp('\\\\(?:begin\\{' + name + '\\}|' + name + '(?![A-Za-z]))(\\[[^\\]]*\\])?\\s*\\{', 'g');
+  for (let m; (m = re.exec(rest));) {
+    const o1 = m.index + m[0].length - 1, c1 = matchBrace(rest, o1), c2 = matchBrace(rest, c1 + 1), c3 = matchBrace(rest, c2 + 1);
+    if (c1 < 0 || c2 < 0 || c3 < 0 || rest[c1 + 1] !== '{' || rest[c2 + 1] !== '{') continue;
+    const file = rest.slice(o1 + 1, c1).trim(), cap = rest.slice(c1 + 2, c2), notes = rest.slice(c2 + 2, c3).trim();
+    const lab = /\\label\{/.test(cap) ? '' : '\\label{' + file + '}', nt = notes ? '\n\n\\textit{Notes:} ' + notes + '\n' : '';
+    let blk;
+    if (name === 'addfig') blk = '\\begin{figure}\\includegraphics{' + prefix + file + '}\\caption{' + cap + '}' + lab + nt + '\\end{figure}';
+    else {
+      let t = inline('\\input{' + prefix + file + '}', dir).replace(/\\(begin|end)\{(table|sidewaystable)\*?\}(\[[^\]]*\])?/g, '').replace(/\\centering/g, '');
+      for (let c; (c = t.indexOf('\\caption{')) >= 0;) { const e = matchBrace(t, c + 8); if (e < 0) break; t = t.slice(0, c) + t.slice(e + 1); }
+      t = t.replace(/\\label\{[^}]*\}/g, '');
+      blk = '\\begin{table}\\caption{' + cap + '}' + lab + '\n' + t + nt + '\\end{table}';
+    }
+    out += rest.slice(i, m.index) + blk; i = c3 + 1; re.lastIndex = i;
+  }
+  tex = head + (out + rest.slice(i)).replace(new RegExp('\\\\end\\{' + name + '\\}', 'g'), '');
+}
+tex = inline(tex, dir);
 tex = tex.replace(/\\externaldocument\{[^}]*\}/g, '').replace(/\\processdelayedfloats/g, '');
 // stargazer-style tables: empty "$" cells start display math in pandoc and swallow the table; \\[-1.8ex] is spacing only
 tex = tex.replace(/\$\$(?=\s*(&|\\\\))/g, '').replace(/\\\\\[-?[\d.]+ex\]/g, '').replace(/@\{\\extracolsep\{[^}]*\}\}/g, '');
@@ -37,6 +61,10 @@ for (const [cmd, nargs] of [['resizebox', 2], ['scalebox', 1]]) for (;;) {
   tex = c < 0 ? tex.slice(0, i) + tex.slice(i + cmd.length + 1) : tex.slice(0, i) + tex.slice(j + 1, c) + tex.slice(c + 1);
 }
 tex = tex.replace(/\\(begin|end)\{adjustbox\}(\{[^}]*\})?/g, '').replace(/(\\multicolumn\{[^}]*\}\{[^}]*\}\{)\\text\{((?:[^{}]|\{[^{}]*\})*)\}/g, '$1$2');
+for (let i; (i = tex.search(/\\(makecell|shortstack)(\[[^\]]*\])?\{/)) >= 0;) {   // multi-line cells break pandoc's table parser
+  const o = tex.indexOf('{', i), c = matchBrace(tex, o); if (c < 0) break;
+  tex = tex.slice(0, i) + tex.slice(o + 1, c).replace(/\\\\/g, ' ') + tex.slice(c + 1);
+}
 const nTabular = (tex.match(/\\begin\{tabular[x*]?\}/g) || []).length;
 
 // --- number captions from the .aux (pandoc does not number floats)
@@ -45,7 +73,7 @@ const capNum = (blk, kind, moveToEnd) => {           // prefix the first \captio
   const c = blk.indexOf('\\caption{'); if (c < 0) return blk;
   const open = c + 8, close = matchBrace(blk, open); if (close < 0) return blk;
   const lab = (blk.match(/\\label\{([^}]+)\}/) || [])[1], num = lab && refs[lab];
-  const cap = '\\caption{' + (num ? kind + ' ' + num + ': ' : '') + blk.slice(open + 1, close) + '}';
+  const cap = '\\caption{' + (num ? (/Table|Figure/.test(num) ? '' : kind + ' ') + num + ': ' : '') + blk.slice(open + 1, close) + '}';
   if (!moveToEnd) return blk.slice(0, c) + cap + blk.slice(close + 1);
   const rest = blk.slice(0, c) + blk.slice(close + 1), e2 = rest.lastIndexOf('\\end{');
   return rest.slice(0, e2) + cap + '\n' + rest.slice(e2);     // pandoc wants the outer caption after the subfigures
@@ -67,10 +95,12 @@ tex = tex.replace(/\\begin\{(equation|align|gather|multline)\}([\s\S]*?)\\end\{\
 // --- section numbers (pandoc would not switch to letters after \appendix)
 { let n = [0, 0, 0], app = /\\renewcommand\{?\\thesection\}?\{\\Alph/.test(tex);
   const lvl = {section: 0, subsection: 1, subsubsection: 2};
-  tex = tex.replace(/\\appendix\b|\\setcounter\{section\}\{(\d+)\}|\\(section|subsection|subsubsection)\{/g, (m, set, s) => {
+  tex = tex.replace(/\\appendix\b|\\setcounter\{section\}\{(\d+)\}|\\(section|subsection|subsubsection)\{/g, (m, set, s, off) => {
     if (m === '\\appendix') { app = true; n = [0, 0, 0]; return ''; }
     if (set !== undefined) { n = [+set, 0, 0]; return ''; }
     const k = lvl[s]; n[k]++; for (let j = k + 1; j < 3; j++) n[j] = 0;
+    const lab = (tex.slice(off, off + 400).match(/^[^\n]*(?:\n\s*)?\\label\{([^}]+)\}/) || [])[1], auxNum = lab && refs[lab];
+    if (k === 0 && auxNum && /^[A-Z]$/.test(auxNum)) { app = true; n = [auxNum.charCodeAt(0) - 64, 0, 0]; }   // trust the .aux: appendix starts here
     const parts = n.slice(0, k + 1); if (app) parts[0] = String.fromCharCode(64 + n[0]);
     return `\\${s}{${parts.join('.')}~~`;
   }); }
@@ -95,7 +125,11 @@ const bib = arg('bib'); if (bib) pargs.push('--citeproc', '--bibliography', bib,
 pargs.push('__fulltext_tmp.tex');
 try { execFileSync('pandoc', pargs, {cwd: dir, stdio: ['ignore', 'inherit', 'pipe']}); } catch (e) { console.error(String(e.stderr)); throw e; }
 let body = fs.readFileSync(path.join(dir, '__out.html'), 'utf8');
-for (const f of ['__fulltext_tmp.tex', '__tpl.html', '__out.html']) fs.rmSync(path.join(dir, f));
+{ // pandoc's heading depth varies by document: make top-level sections <h2>
+  const lv = [...body.matchAll(/<h([1-6]) id=/g)].map(m => +m[1]), d = lv.length ? Math.min(...lv) - 2 : 0;
+  if (d) body = body.replace(/<(\/?)h([1-6])(?=[ >])/g, (m, c, n) => (+n === 1 || (+n === 2 && !c && false)) ? m : '<' + c + 'h' + Math.max(2, Math.min(6, +n - d)));
+  body = body.replace(/<h(\d)>Abstract<\/h\d>/, '<h2>Abstract</h2>'); }
+for (const f of ['__fulltext_tmp.tex', '__tpl.html', '__out.html']) if (!process.env.KEEP) fs.rmSync(path.join(dir, f));
 
 // --- wrap
 const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

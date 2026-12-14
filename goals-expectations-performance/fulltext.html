@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goals, Expectations, and Performance (full text) | Avner Strulov-Shlain</title>
+<meta name="description" content="Full text of Goals, Expectations, and Performance by Avner Strulov-Shlain, Alexandra Steiny Wellsjo.">
+<link rel="canonical" href="https://shavner.github.io/papers/goals-expectations-performance/fulltext.html">
+<script>window.MathJax={tex:{tags:'none'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>body{font:17px/1.6 Georgia,serif;max-width:48rem;margin:2rem auto;padding:0 1rem;color:#222}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.25rem;margin-top:2rem}h3{font-size:1.1rem}a{color:#800000}
+.meta{color:#555}.notice{background:#fff8e1;border:1px solid #e0c97f;padding:.7rem 1rem;font:15px/1.5 sans-serif}
+img{max-width:100%;height:auto}figure{margin:1.5rem 0;text-align:center}figcaption{font-size:.9rem;text-align:left}
+table{border-collapse:collapse;margin:1rem auto;font-size:.85rem;display:block;overflow-x:auto;max-width:100%}td,th{padding:.2rem .6rem}
+caption{font-weight:bold;text-align:left;padding:.3rem 0}.footnotes{font-size:.88rem}nav,footer{font:14px sans-serif;color:#555}
+footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{overflow-x:auto;overflow-y:hidden}</style></head><body>
+<nav><a href="./">← Paper page</a> · <a href="../">All papers</a></nav>
+<p class="notice">This page was automatically converted from the paper's LaTeX source so that it can be read as ordinary web text. Tables, equations and figures may contain conversion errors. <strong>Please refer to the <a href="../pdf/strulov-shlain-wellsjo-2026-goals-expectations-performance.pdf">linked PDF</a> for the authoritative text of the paper.</strong></p>
+<article>
+<h1>Goals, Expectations, and Performance</h1>
+<p class="meta">Avner Strulov-Shlain<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, Alexandra Steiny Wellsjo<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h2>Abstract</h2><div class="abs"><div class="singlespace">
+<p>People and organizations often set goals to self-motivate and achieve better outcomes in challenging tasks. But goals, and their effectiveness, might depend on what people expect to happen. Do goals reflect expectations or do goals set expectations? How do goals and expectations affect performance? These distinctions are important for motivation and intervention design. We run an online real-effort task to answer these two questions by introducing exogenous variation in goals and expectations. First, we find that goals mostly reflect existing expectations rather than set expectations. Second, practicing an easier version of a task leads to higher expectations and higher performance. Third, eliciting a goal also leads to higher average performance, and changing the goal level has local effects that pull people toward the goal. However, revising goals has little effect on average performance. Our findings imply that increasing expectations is an important motivating tool that increases goals and performance. Having <em>any</em> goal helps performance; however, people cannot fool themselves into expecting and doing more simply by choosing a different goal.</p>
+</div></div>
+<h2 id="introduction">1  <span id="sec:Introduction" data-label="sec:Introduction"></span>Introduction</h2>
+<p>People and organizations often set goals to motivate themselves in challenging tasks with the hope that goals help. These goals can be about what is possible, aspired, expected, or feasible. In most theories of goal-setting, goals have some relationship to what is expected to happen and are often intended to affect performance.</p>
+<p>Although goals and expectations are related, the nature of that relationship is unclear. There are reasons to think that expectations shape goals, but also that goals can change motivation and thus expectations about what will happen (e.g., as in <span class="citation" data-cites="hsiaw2013goal">(<a href="#ref-hsiaw2013goal" role="doc-biblioref">Hsiaw 2013</a>)</span> or <span class="citation" data-cites="golman2024goals">(<a href="#ref-golman2024goals" role="doc-biblioref">Golman 2024</a>)</span>). For the former, goals to perform at a certain level can reflect a point in the distribution of what is expected to happen: "I set a goal I think I am likely but not certain to reach". In that way, goals reflect expectations. Alternatively, goals may be more of a self-discipline tool that changes effort and, therefore, expected performance: "You need to aim for an A in order to get an A".</p>
+<p>In addition, goals and expectations can affect actual performance in different ways. The effectiveness of a goal is often operationalized as a form of reference-dependence <span class="citation" data-cites="markle2018goals">(<a href="#ref-markle2018goals" role="doc-biblioref">Markle et al. 2018</a>)</span>, as a planning tool <span class="citation" data-cites="Beshears2016-rz">(<a href="#ref-Beshears2016-rz" role="doc-biblioref">Beshears et al. 2016</a>)</span>, or as leading to more enjoyment from a task <span class="citation" data-cites="Fishbach2004-sv">(<a href="#ref-Fishbach2004-sv" role="doc-biblioref">Fishbach et al. 2004</a>)</span>. It is common to find advice to set ambitious, well-calibrated, or attainable goals because it is believed that one or the other will maximize performance. Expectations can also drive performance through reference-dependence <span class="citation" data-cites="abeler2011reference">(<a href="#ref-abeler2011reference" role="doc-biblioref">Abeler et al. 2011</a>)</span>, self-efficacy <span class="citation" data-cites="dai2018quitting">(<a href="#ref-dai2018quitting" role="doc-biblioref">Dai et al. 2018</a>)</span>, or by changing the stakes. As goals, expectations, and performance often move together, it is challenging and important to tease apart these relationships. Identifying causal channels is critical to understanding if and how best to motivate ourselves and others.</p>
+<p>In this paper, we aim to overcome this challenge by answering two key questions. First, what is the causal relationship between goals and expectations? Second, how do goals and expectations impact performance?</p>
+<p>Our key methodological contribution is a novel experimental design that introduces separate exogenous variation in expectations and self-set goals for performance in an online real-effort task. Although the task (counting 1s in tables of 0s and 1s or playing video games) is identical for all participants, we exogenously vary participants’ self-set goals and expectations at the start of the task. We use a 3-by-4 design with two types of variation. First, we vary three levels of <em>Practice Difficulty</em> of the task by changing how hard the training examples are. We then project for participants what their expected performance in the task will be based on their practice performance, which creates different expectations. Second, we vary <em>Goal Elicitation</em>. In our <em>Baseline</em> treatment, we ask participants to set a goal for the number of tables they would like to solve correctly. For participants in <em>Ambitious</em> or <em>Attainable</em> goal treatments, we ask if they would like to revise their goal to a harder or easier goal, respectively. In a <em>No Goal</em> control treatment, we do not elicit goals. This design generates variation in goals, cross-randomized with performance expectations.</p>
+<p>To mimic the real-world environment where we think goals might matter, our task introduces a self-control problem for participants. Building most closely on the design of <span class="citation" data-cites="Goswami2017-ws">(<a href="#ref-Goswami2017-ws" role="doc-biblioref">Goswami and Urminsky 2017</a>)</span>, participants in our task can switch freely between our boring task for pay (counting 1s) or more tempting leisure options (playing video games). We measure self-set goals (for our goal treatments), performance expectations (after practicing and setting goals but before doing the task), as well as performance in the task (including number of tables solved and time spent on leisure activities). After the task, we survey participants about their goals, perceptions of the task, and how participants would motivate another person.</p>
+<p>This design allows to learn (i) whether different expectations lead to different goals, (ii) whether different goals - given the same initial expectations - lead to different post-goal-setting expectations, and (iii) how different combinations of goals and expectations affect performance in the main task and post-completion sentiments.</p>
+<p>At baseline, participants set goals they expect to reach on average 78% of the time. When we vary expectations through <em>Practice Difficulty</em>, goals change to reflect the same quantiles of expected performance. Meaning, goals are on average at about the bottom 22nd percentile of the expected performance distribution even though the distribution support changes. When we ask participants to set ambitious or attainable goals, they indeed revise their goals by about <span class="math inline">\(\pm 25\%\)</span>. Interestingly, these goal revisions have a limited impact on expected performance; instead, participants adjust their expected likelihood of reaching the goal. We also find no evidence that eliciting a goal affects expectations; beliefs in the <em>Baseline</em> and <em>No Goal</em> treatments are similar. In sum, we find that goals reflect expectations but largely do not affect them.</p>
+<p>Although the task is identical for all participants, changing the practice tables changes performance. After an easy practice (with smaller tables), participants expect and do better, even when expectations are unrealistic. After a hard practice (with larger tables), participants expect and do worse, even when expectations are overly pessimistic. The magnitude of these effects is large; participants in the easy practice solve 1.9 (17%) more tables than those with the hard practice. This is roughly equivalent to moving from the 45th to 55th percentile in our baseline treatment. These effects hold both when participants set an explicit goal or when no goal is elicited.</p>
+<p>Eliciting a goal improves performance as well; participants in the <em>Baseline</em> goal treatment complete 0.77 more tables than in <em>No Goal</em> (a 6.6% increase). Beyond moving average performance, the goal level matters to participants, at least locally. We estimate an excess mass of about 4.5% of participants who exactly hit their goal, with excess mass apparent across widely varying levels of goals (driven by the treatments). Bunching at the goal is roughly symmetric at small bandwidths, with similar estimates of mass relative to just missing or just surpassing the goal. Given the average positive increase, the symmetry suggests that the effect of having a goal on performance is driven by a broad increase in performance across the distribution, rather than a local effect of increasing performance to hit a goal. This would be consistent with goals increasing motivation on a task, or the perceived returns to any additional completed task, regardless of distance to the goal.</p>
+<p>Consistent with this interpretation, we find that revising the goal level does not significantly affect average performance. In these <em>Goal Revision</em> treatments, participants indeed revised their goals up or down by about 25% and they seemed to be committed to these revised goals. Within each treatment we observe bunching at the revised goal, accurate recall of reaching the revised goal, and more caring about the task if they reached the revised goal. While the revised goals affect the distribution of performance, their average effect on performance is much smaller (0.55 tables more in <em>Attainable</em> than <em>Ambitious</em>) than that of different practices and is not significantly different than zero in our main specification.</p>
+<p>We also measure after-completion proxies of satisfaction with the task. The best combination in terms of these proxies is a <em>Medium</em> practice (leading to the closest calibrated expectations to actual performance) and an <em>Attainable</em> goal. Although we cannot reject in the primary specification that the goal level does not matter for performance, and hence <em>Attainable</em> is as good as any, <em>Medium</em> practice leads to lower performance compared to <em>Easy</em> practice. Therefore, a trade-off exists for expectation-setting between maximizing performance and ex-post satisfaction, with the ideal point lying between calibrated and optimistic expectations.</p>
+<p>Our results suggest that having a goal is motivating, but that revising a goal up or down does not change average performance. When people set goals, there is often a lot of thought given to what exactly the goal should be. This is especially true in the workplace, where the stakes can be high. For an employee who has thought about their expected performance and set a goal accordingly, our findings suggest that asking them to revise their goal up or down will have little impact on the final outcome. On the other hand, managerial interventions aimed at raising the employee’s expectations for their performance may be a more effective avenue for improvement. For example, our findings imply that practicing easier tasks and getting positive feedback before doing the main task can improve expectations and performance. In an online work setting similar to ours, <span class="citation" data-cites="horton2018wielding">Horton and Zeckhauser (<a href="#ref-horton2018wielding" role="doc-biblioref">2018</a>)</span> finds that communicating high employer expectations and showing an example of a high-productivity peer can help to motivate performance. In a study of students, <span class="citation" data-cites="Asim2025expectations">Asim et al. (<a href="#ref-Asim2025expectations" role="doc-biblioref">2024</a>)</span> found that giving students information about their teachers’ high expectations increased test scores. However, in our study, overly optimistic expectations lead to lower ex-post satisfaction and similarly may lead to long-run negative effects in the workplace. Balancing realism and optimism seems wise. Our study suggests that while expectations have the potential to be a self-fulfilling prophecy, goals don’t seem to work in the same way. These new lessons deviate from common wisdom and should be studied further as our study is just one implementation, sample, and setting. Our setting is designed to capture a common class of tasks: short, relatively low-stakes activities that are not strongly tied to identity. This stands in contrast to high-commitment settings like marathon running, where goals may be deeply personal, runners have extensive experience calibrating their effort, and performance is strongly tied to identity. We discuss the implications for generalizability below.</p>
+<p>The remainder of the paper proceeds as follows. Section 2 positions the findings with respect to the literature. Section 3 details the experimental design and data. Section 4 describes the main results. Section 5 discusses the robustness of the results. Section 6 discusses implications for individuals and organizations and concludes.</p>
+<h2 id="literature">2  Literature<span id="sec:lit" data-label="sec:lit"></span></h2>
+<p>These findings contribute to the related literature on goals, expectations, and performance.</p>
+<p>Theoretical models of goal-setting vary in the extent to which goals and expectations can deviate. At one extreme, goals and expectations are perfectly aligned (e.g., with goals as rational expectations in <span class="citation" data-cites="hsiaw2013goal">(<a href="#ref-hsiaw2013goal" role="doc-biblioref">Hsiaw 2013</a>)</span> and <span class="citation" data-cites="suvorov2008goal">(<a href="#ref-suvorov2008goal" role="doc-biblioref">Suvorov and Van de Ven 2008</a>)</span>), while others allow goals and expectations to vary (e.g., <span class="citation" data-cites="koch2011self">(<a href="#ref-koch2011self" role="doc-biblioref">Koch and Nafziger 2011</a>)</span>). In the vast literature on Goal-Setting Theory <span class="citation" data-cites="locke1990theory">(<a href="#ref-locke1990theory" role="doc-biblioref">Locke and Latham 1990</a>)</span>, exploration of the relationship between goals and expectations is quite scant. For example, Locke and Latham (1990, p. 122) claim that what determines self-set goals is “what the individual thinks can be achieved and what he or she would like to achieve or thinks should be achieved.” Empirical evidence on how self-set goals and expectations are linked is largely correlational <span class="citation" data-cites="klein1991further">(e.g., <a href="#ref-klein1991further" role="doc-biblioref">Klein 1991</a>)</span> and surprisingly rare. Our empirical setting allows us to exogenously vary both goals and expectations to provide empirical evidence on how these co-move.</p>
+<p>Our paper also contributes to the theoretical and empirical literature on the impact of expectations and goals on performance.</p>
+<p>As with existing literature, we find that expectations have an impact on performance. In the model of <span class="citation" data-cites="Koszegi2006-op">(<a href="#ref-Koszegi2006-op" role="doc-biblioref">Kőszegi and Rabin 2006</a>)</span>, expectations are a reference point against which outcomes are evaluated. On the margin, people with higher expectations will do more to avoid falling short. In a real-effort task similar to ours, <span class="citation" data-cites="abeler2011reference">(<a href="#ref-abeler2011reference" role="doc-biblioref">Abeler et al. 2011</a>)</span> manipulate expectations of stochastic payoffs (rather than performance beliefs), and find that individuals with higher pay expectations work longer. In a competitive setting, <span class="citation" data-cites="gill2012structural">(<a href="#ref-gill2012structural" role="doc-biblioref">Gill and Prowse 2012</a>)</span> find that people exert less effort when their competitor did well, which lowers their expected chance of winning. More broadly, optimism has been shown to improve performance in some cases (e.g., by helping to overcome obstacles <span class="citation" data-cites="zhang2010counteracting">(<a href="#ref-zhang2010counteracting" role="doc-biblioref">Zhang and Fishbach 2010</a>)</span>) but not others (e.g., when faced with the prospect of embarrassment <span class="citation" data-cites="dai2018quitting">(<a href="#ref-dai2018quitting" role="doc-biblioref">Dai et al. 2018</a>)</span>), and may be less motivating than people believe it to be <span class="citation" data-cites="tenney2015too">(<a href="#ref-tenney2015too" role="doc-biblioref">Tenney et al. 2015</a>)</span>.</p>
+<p>People set goals to motivate themselves to change behavior and a large literature documents the motivational impact of goals with various features <span class="citation" data-cites="Locke2013-tq">(<a href="#ref-Locke2013-tq" role="doc-biblioref">Locke and Latham 2013</a>)</span>. Most closely related to our own work is the literature on the relationship between goal difficulty and performance, which has mixed empirical evidence. Early work by <span class="citation" data-cites="atkinson1958motives">(<a href="#ref-atkinson1958motives" role="doc-biblioref">Atkinson 1958</a>)</span> suggests that the relationship between goal difficulty and performance has an inverse-U shape, with an optimal goal that is not too easy and not too hard.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Although there is some evidence for an inverse-U shape (for example, for water conservation goals <span class="citation" data-cites="agarwal2022goal">(<a href="#ref-agarwal2022goal" role="doc-biblioref">Agarwal et al. 2022</a>)</span>), much of the experimental work finds that performance increases monotonically in difficulty of the goal <span class="citation" data-cites="locke1990theory epton2017unique">(<a href="#ref-locke1990theory" role="doc-biblioref">Locke and Latham 1990</a>; <a href="#ref-epton2017unique" role="doc-biblioref">Epton et al. 2017</a>)</span>. There is little distinction made between much less frequently studied self-set goals and more common externally-set goals, as long as people “accept” or “commit” to external goals <span class="citation" data-cites="Locke2013-tq">(<a href="#ref-Locke2013-tq" role="doc-biblioref">Locke and Latham 2013</a>)</span>. The typical paradigm in these studies is that participants are given different goals by an experimenter. We note that these treatments may change both goals and expectations about what can or should be achieved. For example, in a real effort lab task similar to our own, <span class="citation" data-cites="corgnet2015goal">(<a href="#ref-corgnet2015goal" role="doc-biblioref">Corgnet, Gómez-Miñambres, et al. 2015</a>)</span> find that higher goals (given by managers when monetary incentives for performance are high) result in higher performance. Through our novel experimental design, we study whether the observed relationship between external goal difficulty and performance extends to self-set goals.</p>
+<p>Studies that look at self-set goals find them to be motivating. For example, <span class="citation" data-cites="markle2018goals">(<a href="#ref-markle2018goals" role="doc-biblioref">Markle et al. 2018</a>)</span> find that marathon runners experience a sharp boost in satisfaction if they accomplish their goal finishing time. <span class="citation" data-cites="gargano2024goal">(<a href="#ref-gargano2024goal" role="doc-biblioref">Gargano and Rossi 2024</a>)</span> find that goal-setting on a savings app leads to higher saving. In an education setting, <span class="citation" data-cites="clark2020using">(<a href="#ref-clark2020using" role="doc-biblioref">Clark et al. 2020</a>)</span> finds that task-based goals lead to higher course performance than performance-based goals. <span class="citation" data-cites="goerg2015goal">(<a href="#ref-goerg2015goal" role="doc-biblioref">Goerg 2015</a>)</span> finds that self-set goals are motivating with or without a monetary incentive to reach them. In his setting, self-set goals are much more motivating than an easy assigned goal and just as motivating as a difficult assigned goal. <span class="citation" data-cites="brookins2017self">(<a href="#ref-brookins2017self" role="doc-biblioref">Brookins et al. 2017</a>)</span> elicits a combined measure of goals and expectations and finds that people who set a higher goal/have higher expectations indeed perform more. We show, however, that endogenously chosen high goals are associated with better performance while exogenously encouraged higher goals do not.</p>
+<p>Most models of goal pursuit have a role for expectations to act as a moderator between goals and performance. In models of mindset <span class="citation" data-cites="dweck1986motivational">(<a href="#ref-dweck1986motivational" role="doc-biblioref">Dweck 1986</a>)</span>, expectancy theory <span class="citation" data-cites="vroom1964work">(<a href="#ref-vroom1964work" role="doc-biblioref">Vroom 1964</a>)</span>, and self-efficacy <span class="citation" data-cites="bandura1977self">(<a href="#ref-bandura1977self" role="doc-biblioref">Bandura 1977</a>)</span>, beliefs about one’s current ability, or one’s ability to improve, are necessary prerequisites to exert effort toward achieving a difficult goal. <span class="citation" data-cites="locke2002building">(<a href="#ref-locke2002building" role="doc-biblioref">Locke and Latham 2002</a>)</span> highlight the importance of goal commitment as a moderator between goals and performance, where commitment is driven by the importance of the goal and also beliefs about the ability to achieve it. This has been shown empirically, for example, as students with more positive beliefs about their own abilities experience performance boosts from goals in a way that others do not <span class="citation" data-cites="elliott1988goals komarraju2013self">(<a href="#ref-elliott1988goals" role="doc-biblioref">Elliott and Dweck 1988</a>; <a href="#ref-komarraju2013self" role="doc-biblioref">Komarraju and Nadler 2013</a>)</span>. We contribute to this literature by manipulating both goals and expectations within the same setting, while also studying the ex-post effects of optimistic or pessimistic goals and expectations. Within the range of believed attainability of goals we manipulate, and the broader range of actual attainability, we do not find a clear pattern of such moderation.</p>
+<p>Some theories of goals also have a role for a more general benefit of goal-setting, distinct from the specific level of the goal. For example, <span class="citation" data-cites="Converse2024-st">Converse et al. (<a href="#ref-Converse2024-st" role="doc-biblioref">2024</a>)</span> make a useful distinction between goal-generic value (value from any goal) and goal-specific value (value from the goal level).<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> This is similar to the concept in <span class="citation" data-cites="Lewin1926-qd">Lewin (<a href="#ref-Lewin1926-qd" role="doc-biblioref">1926</a>)</span> of <em>task tension</em> that accepting a task creates its own purpose, also promoted by <span class="citation" data-cites="garland1998too">Garland and Conlon (<a href="#ref-garland1998too" role="doc-biblioref">1998</a>)</span>. Our finding that having a goal improves performance, regardless of the goal level, lends empirical support to the notion of a goal-generic value.</p>
+<h2 id="experimental-design">3  <span id="sec:Design" data-label="sec:Design"></span>Experimental Design</h2>
+<p>In order to separate goals from expectations, and to learn their impact on performance, we ran a between-subjects large online experiment of an incentivized real-effort task.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Our main sample consists of 4,529 participants recruited on Prolific to complete the study. Appendix C.5 shows screenshots of the entire experiment.</p>
+<p>Participants received instructions and training for the task they faced. All participants in all treatment groups performed the exact same task. The main task was timed at 15 minutes, in which participants could do multiple rounds of counting the number of 1s in tables of 0s and 1s for bonus payment, playing any of four online games that do not add to the payment, or browsing away. Participants did not commit to one of the activities. After each table attempted or game played, participants could choose any of the options for their next round.</p>
+<p>Our focus is on the number of tables solved, while the games served as an opportunity for participants to do more fun (unpaid) activities instead. One challenge in experimentally studying goals that aim to overcome self-control problems is to create an environment where self-control matters. We try to create such a setting using a tedious real effort task with tempting leisure options (in the style of <span class="citation" data-cites="charness2014dark">(<a href="#ref-charness2014dark" role="doc-biblioref">Charness et al. 2014</a>)</span>, <span class="citation" data-cites="corgnet2015real">(<a href="#ref-corgnet2015real" role="doc-biblioref">Corgnet, Hernán-González, et al. 2015</a>)</span>, <span class="citation" data-cites="goerg2019effectiveness">(<a href="#ref-goerg2019effectiveness" role="doc-biblioref">Goerg et al. 2019</a>)</span>, and <span class="citation" data-cites="Goswami2017-ws">(<a href="#ref-Goswami2017-ws" role="doc-biblioref">Goswami and Urminsky 2017</a>)</span><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> among others). In the workplace and our personal lives, people often set goals to achieve some desired long-run outcome which requires sacrificing some immediate pleasure. Our task mimics this tension; participants must trade off the desire to earn money by solving tables with the temptation to spend their time on a more fun activity. Participants make an active choice between work and play after each table or game, allowing them to allocate their 15 minutes freely between activities.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>All participants were truthfully informed that tables in the main task would vary in size between 7x7 and 15x15 and were shown pictures of the smallest and largest possible tables. If participants counted the correct number of 1s, they collected those as points. For example, the practice table in Figure 1 has 110 numbers, of which 34 are 1s. If participants counted 34 they earned 34 points (otherwise 0). Every 100 points were worth 10 cents. We chose to pay per point rather than per table to motivate participants to attempt to solve all tables rather than skipping around to solve only small easy ones.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> If participants played one of the games instead or did anything else, the 15-minute timer continued running, and they did not accrue any bonus pay.</p>
+<p>The first level of experimental manipulation, <em>Practice Difficulty</em>, is meant to change the perceived difficulty of the task, and occurs in the training stage. All participants are presented with a sequence of four tables to solve. The first table is identical for all participants across treatments, giving us a measure of skill or baseline motivation, while the rest of the tables are different between the <em>Practice Difficulty</em> treatment arms (Figure 1). The treatment variation is unknown to the participants. A third of participants have a <em>Hard</em> practice, in which they solve harder (or larger) than average tables; a third have <em>Medium</em> practice in which they train on solving about average tables; and a third have an <em>Easy</em> practice in which they train on easier (or smaller) than average tables. At the end of this trial stage, we inform each participant about their predicted performance in the task if they spend their entire time solving tables, based on their performance in the practice round. Participants take longer and make more mistakes on harder tables, so the predictions based on their practice performance vary on average between 28, 14, and 8 tables for the <em>Easy</em>, <em>Medium</em>, and <em>Hard</em>, respectively.</p>
+<p>The second level of experimental variation is the <em>Goal Elicitation</em>. After learning their predicted performance, 3/4 of participants were encouraged to set a goal for the number of tables they wanted to successfully solve with the prompt "Some people find that setting a goal for themselves can be motivating."<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> The self-set goal was then continuously shown to participants throughout the main task. Importantly, this goal did not have monetary implications. The other 1/4 of participants were not asked to set a goal (<em>No Goal</em>) but were similarly presented with their predicted performance.</p>
+<p>We further randomized the participants who were asked to set goals to three treatments aimed at changing the goal level, conditional on doing the same practice. The <em>Baseline</em> goal treatment received no revision prompt and continued with their original goal to the next stage in the experiment; the <em>Attainable</em> goal treatment was encouraged to revise the goal down with the prompt "Some people find that setting <em>a more attainable goal</em> can be more motivating. Would you consider lowering your goal below {goal}, maybe even cutting it in half?"; the <em>Ambitious</em> goal treatment was encouraged to revise the goal up with "Some people find that setting <em>an ambitious goal</em> can be more motivating. Would you consider increasing your goal above {goal}, maybe even doubling it?".</p>
+<p>In summary, the randomization design is presented in Figure 1, showing the already described between-subject 3-by-4 variation of three practice difficulties—<em>Easy</em>, <em>Medium</em>, and <em>Hard</em>— and four <em>Goal Elicitation</em> treatments—<em>Attainable</em>, <em>Baseline</em>, <em>Ambitious</em>, and <em>No Goal</em>.</p>
+<p>After the practice round, we ask participants about their expected performance in the main task. We measured expected performance in two ways. First, for those in the <em>Goal</em> treatments, we asked their subjective belief of the percent chance that they will meet their goal. Second, for all participants (except half of <em>No Goal</em>), we elicited their belief distribution of the number of tables they would solve, asking for the percent chance of solving at least X tables, for X varying between 5 and 50.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> The belief elicitation was unincentivized to avoid introducing any monetary incentives for specific performance levels.</p>
+<p>Participants then started the 15 minute task with a first table followed by the menu of tables and games. After solving each table or finishing a game, they went back to the same menu to choose their next activity and did so until the 15 minutes end. On the activity choice menu, participants also saw how many tables they have solved so far, their goal (for the <em>Goal</em> treatments), the bonus money they had earned, and an updating prediction of the number of tables they would solve if they continued to work at the same pace and success rate.</p>
+<p>We tracked participants’ activities as our performance measures. We recorded the number of tables they solved correctly, the number of tables they attempted, their answers, and the amount of time they spent on each activity or browsing the internet.</p>
+<p>After the 15 minutes ended, we asked participants several questions to better understand the goal-setting process, enjoyment of the task, and how they would think about motivating another. For participants in <em>No Goal</em>, we asked whether they set a goal and, if so, what their goal was. For all participants who set a goal, we asked how much they cared about their goal (and why) and whether or not they reached it. For the small share of participants in our <em>Goal</em> treatments who chose not to set a goal (n<span class="math inline">\(=42\)</span>), we asked why. We asked all participants whether they would recommend the task to a friend, an industry standard for measuring satisfaction. Finally we asked whether they would set a goal when trying to motivate an employee and, if so, what goal would they set.</p>
+<p>Therefore, in accordance with this paper’s title, our novel experimental design allows us to experimentally vary and measure participants’ goals and expectations and measure their performance on our real-effort task. Goals are defined and measured as the number of correct tables they wish to solve. Goals are varied by changing <em>Practice Difficulty</em> and by revising the <em>Goal Elicitation</em>. Expectations are defined and measured as the expected distribution of outcomes. Expectations are varied by changing the <em>Practice Difficulty</em>, and potentially from eliciting and revising goals. Finally, performance is defined and measured as the number of tables solved.</p>
+<h3 id="data">3.1  Data</h3>
+<p>Participants were invited on the Prolific online platform to participate in a study about motivation, and were paid $3.25 for completion plus an incentive based on their performance.</p>
+<p>Out of 4,909 participants who started the study, our final sample includes 4,529 participants who (i) passed the attention check and (ii) met the pre-registered data cleaning criteria of spending at least some time on the first common practice table (which we set at 10 seconds).<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a><a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> We also follow our pre-registration for the belief elicitation analyses, where we further restrict the sample to 87% of participants who reported roughly monotonic beliefs (e.g., that the chance of solving at least 5 tables is greater than the chance of solving at least 10 tables, plus or minus 1pp)<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>.</p>
+<p>Table 1 provides evidence for the validity of the experimental design by comparing all 12 treatment groups. Treatments are balanced on skill and affected by the treatments in the intended way.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> First, there is balance between the treatment arms in terms of the skill of solving the common table as measured by the share of participants who solved the table correctly. Treatments are also balanced on a measure of predicted performance for the main task constructed using correctness and time to solve on this common table. We use these pre-randomization measures as controls for skill in the main analyses.</p>
+<p>Next, we show that our <em>Practice Difficulty</em> indeed changed performance in the practice round and thus, the practice prediction. Practice predictions differ significantly by <em>Practice Difficulty</em>, with the <em>Easy</em> treatment predicted to solve 28 tables on average, the <em>Medium</em> 14, and the <em>Hard</em> only 8. Finally, self-set goals vary both by <em>Practice Difficulty</em> and <em>Goal Elicitation</em>. Notable is that the goals in the <em>Baseline</em> goal treatment are, on average, set below the prediction from the practice round.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> Within each <em>Practice Difficulty</em>, <em>Attainable</em> sets lower goals and <em>Ambitious</em> sets higher goals. The next section will discuss in more detail.</p>
+<h2 id="results">4  <span id="sec:Results" data-label="sec:Results"></span>Results</h2>
+<p>In this section, we report the main results of the experiment. The analysis broadly follows our pre-registered set of primary analyses, with some deviations for simplification and brevity. The conclusions do not differ from the analysis as pre-registered.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<h3 id="sec:resultsQ1">4.1  Goals and Expectations</h3>
+<p>We begin by documenting the relationship between self-set goals and expectations.</p>
+<p>In our <em>Baseline</em> goal treatment, participants set a goal that they expect to reach 78% of the time. Figure 2 shows the heterogeneity between participants. About 25% set a goal that they think they are certain to reach, almost 15% set a harder goal that they expect to reach only about half of the time, with the vast majority of the remaining participants somewhere in between. Very few (6%) set a goal that they expect to fail to achieve (less than 50% of the time).</p>
+<p>By varying the difficulty of the practice tables (<em>Practice Difficulty</em>), we aim to vary expectations about what is achievable. We acknowledge that this may vary more than just expectations, a point we will return to later. Figure 3 summarizes the distribution of expected performance across <em>Practice Difficulty</em> treatments. In line with the predictions reported to participants, those who had a harder set of practice tables expected to solve fewer tables and those with an easier set of practice tables expected to solve more.</p>
+<p>To summarize the distributions of expected performance, we calculate the median of each participant’s belief distribution. In Column (3) of Table 2, we estimate an OLS regression of individuals’ median expected performance on indicators for <em>Practice Difficulty</em> and the <em>Goal Elicitation</em> treatments, controlling for skill. The estimates are shown graphically in Figure 4 as estimated coefficients with the median expected performance of the omitted category (<em>Medium</em> practice, <em>Baseline</em> goal) added in. The left panel shows the regression-adjusted averages in each <em>Practice Difficulty</em> treatment. The median expected performance varies significantly from about 13 tables in <em>Hard</em> to 27 in <em>Easy</em>. Goals, also shown in Figure 4 as estimated in Table 2, follow these expectations. Across all <em>Practice Difficulty</em> treatments, the expected likelihood of reaching the goal is similar (around 78%, see left panel in Figure 5). Thus, changing the <em>Practice Difficulty</em> indeed moves expectations about performance and the level of the goals that people set, but it did not change how people set goals within their belief distribution.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p>In our goal treatments, we aim to explicitly introduce variation in goals. The right panel of Figure 4 shows that indeed, when we asked participants to revise their goal up (<em>Ambitious</em>) or down (<em>Attainable</em>), they complied. When asked to set an <em>Attainable</em> goal, participants on average lowered their goal by 3.8 tables (Column (1) of Table 2). When asked to set an <em>Ambitious</em> goal, participants on average increased their goal by 3.5 tables.</p>
+<p>If participants think that the goal level will affect their performance, changes in goals should be followed by changes in expectations. Figure 4 and Column (3) of Table 2 show that this is not the case. While we see large differences in the goals across <em>Goal Elicitation</em> treatments, we see less movement in median expected performance.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> Participants’ reported expectations about reaching their goal reflect this. Participants expect to reach <em>Ambitious</em> goals 63% of the time compared to 83% of the time for <em>Attainable</em> goals and 78% for <em>Baseline</em> goals (see right panel of Figure 5). Similarly, if participants think that having a goal (any goal) will affect their performance, then our <em>Goal Elicitation</em> treatment should impact expectations. Figure 4 shows that there is very little change in median expected performance between <em>Baseline</em> and <em>No Goal</em>.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<h3 id="performance">4.2  Performance</h3>
+<p>In Section 4.1, we show that the <em>Practice Difficulty</em> treatments change expectations and goals while the <em>Goal Elicitation</em> treatments change goals without having a large impact on expectations. In this section, we describe the subsequent impacts on performance. On average, participants solved tables for 9 out of the 15 minutes allotted to the task. During this time, they attempted to solve 15 tables and correctly solved 12 for an average bonus payment of $0.65.</p>
+<p>Before teasing out the causal effects, it is worthwhile to notice the relationship between baseline goals and performance within and across <em>Practice Difficulty</em> treatments. Figure 6 shows this relationship. First, within a <em>Practice Difficulty</em>, participants who set higher goals do better. This positive correlation could stem from motivation, ability, or a causal relationship between goal difficulty and performance. We use our <em>Goal Elicitation</em> treatments to separate the causal impact from these other channels. Second, we can already infer that expectations matter, since performance is not the same for people who set the same goal but had a different <em>Practice Difficulty</em>.</p>
+<p>In Figure 7 and Table 3, we show how performance varies between treatment conditions.</p>
+<h5 id="practice-difficulty.">Practice Difficulty.</h5>
+<p>Focusing on <em>Practice Difficulty</em>, participants with a <em>Hard</em> set of practice tables have lower expectations about their performance and then actually solve fewer tables. Relative to the <em>Medium</em> practice performance, participants with a <em>Hard</em> practice solve 1.39 (s.e. 0.30) fewer tables (Column (1) of Table 3). Similarly, participants with an <em>Easy</em> practice have higher expectations and solve 0.51 (s.e. 0.29) more tables. The gap of about two tables between <em>Easy</em> and <em>Hard</em> is roughly equivalent to moving from the 45th to 55th percentile in the <em>Baseline</em> goal, <em>Medium</em> practice treatment.</p>
+<p>The number of tables correctly solved is our pre-registered performance outcome, and effects are similar when we look at other measures of performance and effort. Compared to <em>Medium</em>, participants in <em>Hard</em> spent less time during the task counting tables, and more time in <em>Easy</em> (Column (2)). Roughly 80% of this time was offset by a change in the time spent playing video games (see Column (2) of Appendix Table A1). We also find similar results on the total number of tables attempted, regardless of accuracy, and on bonuses earned (Appendix Table A1). The one exception is that while participants in <em>Easy</em> solved more tables and spent less time on video games, they did not actually earn significantly more bonuses. Appendix Figures A3 and A4 plot the cdfs of number of tables solved and minutes spent on the main task across our treatment groups.</p>
+<p>The lower performance in <em>Hard</em> seems to come from a combination of the extensive and intensive margins. In Column (3) of Table 3, we measure the extensive margin as the willingness to attempt at least two tables. The first table in the series is shown to all participants but attempting a second table requires the participant to make an active choice to work on solving tables. Relative to the <em>Medium</em>, participants in <em>Hard</em> were 5pp (s.e. 1pp) less likely to choose to continue solving tables. As a back of the envelope calculation, if those participants would have solved 14 tables (the average performance conditional on attempting two or more tables), the extensive margin explains a drop in average performance of 0.7 tables, or about half of the total effect in Column (1). In Column (4), we report the effects on performance conditional on attempting two or more tables. These estimates reflect the effect of the treatment on the intensive margin, but also include selection effects as the extensive margins vary across treatments. We find that, conditional on attempting at least two tables, participants in <em>Hard</em> solved 0.83 (s.e. 0.29) fewer tables. Scaling by the participation rate of 87% percent who attempt two or more tables, the intensive margin (along with any selection effects) contributes a drop of 0.7 tables to the total effect, again roughly half of the estimated effect in Column (1).</p>
+<p>The higher performance in <em>Easy</em> appears to be driven largely by the extensive margin. We find that 4pp (s.e. 1pp) more participants attempt two or more tables than in <em>Medium</em>. Assuming these marginal participants solve an average of 14 tables, we would expect the extensive margin to contribute to a total increase of 0.56 tables. Instead the average effect in Column (1) is 0.51 tables. The estimated effect on the intensive margin (Column (4)) is slightly negative but statistically insignificant. This pattern is consistent with the marginal participants having lower than average performance.</p>
+<p>In sum, our analysis suggests that lower performance in <em>Hard</em> is coming from an equal mix of participants giving up in advance and doing less even when they do try, while the higher performance in <em>Easy</em> is coming from more participants trying to solve some tables.</p>
+<h5 id="goal-treatments.">Goal Treatments.</h5>
+<p>Next, we explore the impact of goals on performance. Figure 8 plots the distribution of performance relative to the goal across participants across all <em>Goal</em> treatments. Participants were indeed affected by the goals they set; the figure shows significant bunching at the goal with 11% of participants hitting their goal exactly in the <em>Baseline</em> goal treatment, and 9-10% in <em>Attainable</em> and <em>Ambitious</em>. Note that the goals are in different parts of the performance distribution – more in the less dense left tail for <em>Attainable</em> and the less dense right tail for <em>Ambitious</em> – which means that we might expect different levels of bunching. In order to estimate the excess masses, we make two comparisons: the share of participants who solved exactly their goal number of tables to the average share of those solving one or two fewer tables than the goal (hitting versus missing); and one or two tables more (hitting versus over). There are 4.7pp more participants who hit the goal compared to those missing it, and 4.3pp more participants who hit the goal compared to going over, with some variation between treatment groups.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a><a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a><a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p>Did our goal elicitation causally impact performance? Participants in the <em>Baseline</em> goal treatment solved 0.77 (s.e. 0.34) more tables than participants who were not asked to set a goal (Column (1) of Table 3). This effect is driven entirely by changes on the intensive margin, with 0 effect on the share of participants attempting two or more tables. We note that this is the causal impact of the goal elicitation, not necessarily that of setting a goal. It is possible that participants in <em>No Goal</em> also set a goal for themselves. In that case, the performance increase of 0.77 tables could be seen as a lower bound on the impact of setting a goal. In Section 5, we address this and estimate an alternative upper bound on the impact of goal-setting.</p>
+<p>In our task, eliciting a goal increases performance. Does it matter what goals people set? Relative to the <em>Baseline</em> goal treatment, we find no significant difference in performance or effort when participants were asked to set a more <em>Ambitious</em> or <em>Attainable</em> goal. These goal revision treatments were effective in moving the goals that people set, but also changed their perceived likelihood of reaching the goal, leaving their expectations about performance largely unchanged. The revised goals affect behavior, as evident by bunching at the revised goal, yet did not change average performance. We discuss in Section 5 the possible concern that participants lost commitment to the goal in these treatment arms.</p>
+<p>Figure 9 shows the entire set of twelve treatment groups plotting average performance against average goals. Consider treatment pairs with different expectations but similar goals. These pairs show that higher expectations with similar average goals lead to better performance. For example, <em>Medium-Attainable</em> and <em>Hard-Baseline</em> had different expectations but similarly low goals, and <em>Medium-Attainable</em> did better by 1.6 tables. Further, <em>Hard-Ambitious</em> (light green circle) is pessimistic but their goals are on average well-calibrated and it had lower performance of 1.3 tables than the expectations- and goals-calibrated <em>Medium-Baseline</em> (blue square). The <em>Medium-Ambitious</em> and <em>Easy-Attainable</em> had similar performance (directionally 0.5 more tables in <em>Easy-Attainable</em>).</p>
+<p>While we don’t find a strong causal effect of revising the goal level, there is a strong positive correlation between endogenously self-set goals and performance. Figure 10 shows this relationship in an exploratory analysis in which we break down performance not only by treatment, as in the previous figure, but also by the original (endogenous) goals that participants set for themselves before the <em>Goal Revision</em> treatment. We plot average performance on the y-axis against average goals on the x-axis, broken down by <em>Practice Difficulty</em>, <em>Goal Treatment</em>, and bins of the original goal. Original goals are affected by the practice prediction, but also by key unobservables (e.g., motivation, interest in the task, price sensitivity). Within each practice group, people who set higher original goals have higher levels of performance, indicating these unobservables are in fact correlated with performance. Conditional on the level of original goal, we also plot average performance for participants in the <em>Goal Revision</em> treatments whose goals were shifted up or down by our experimental variation. Consistent with the main analysis, the lines tend to be noisily flat, suggesting that there is little causal impact of goal revisions. Putting this into an exploratory regression analysis, shown in Column (6) of Appendix Table A1, we control directly for the unobservable information in original goals by including <em>Practice Difficulty</em> by original goal fixed effects in our performance specification. Relative to <em>Baseline</em> performance, we estimate a slightly larger and statistically significant positive effect of 0.73 (s.e. 0.30) additional tables solved in <em>Attainable</em> and a positive insignificant effect of <em>Ambitious</em> of 0.24 (s.e. 0.30). We cannot reject equality of these effects to those found in our main specification.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<p>To summarize our main results, we find that changing <em>Practice Difficulty</em> leads to differences in expectations and in actual performance. We also find that setting a goal is motivating, but the difficulty of the goal itself does not have a large effect on average performance. We interpret these findings as suggesting that higher expectations improve performance, setting a goal improves performance, but the goal level itself (on top of these) does not.</p>
+<h3 id="post-task-measures">4.3  Post-Task Measures</h3>
+<p>In order to move beyond performance change to a more general welfare assessment, satisfaction and enjoyment matter as well. Our post-task measures are aimed at shedding some light on these outcomes, in particular, asking participants if they would recommend the task to a friend, whether they think a goal would help motivate an employee, and how much they cared about the goal.</p>
+<p>The effects of <em>Practice Difficulty</em> and <em>Goal Elicitation</em> treatments on these measures are shown in Appendix Figure A5.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> We find that participants in <em>Medium</em> were most likely to recommend the task to a friend; they were 4pp (s.e. 2pp) more likely than <em>Hard</em> and 2pp (s.e. 2pp) more likely than <em>Easy</em>. Across goal treatments, <em>Attainable</em> was 5pp (s.e. 2pp) more likely to recommend the task to a friend than both the <em>Baseline</em> and <em>Ambitious</em>. We find qualitatively similar patterns for the other measures of ex-post satisfaction: those with <em>Medium</em> difficulty and <em>Attainable</em> goals are most likely to think that a goal would motivate an employee and cared the most about their own goal.</p>
+<p>With regards to caring about the goal, participants reported caring discontinuously more if they met the goal or surpassed it (see Appendix Figure A6). But, meeting the goal does not explain the differences between <em>Practice Difficulty</em> treatments. The effect is much stronger than the differences in the share of participants who met their goal and even goes in the opposite direction for <em>Hard</em> where 7pp (s.e. 2pp) more participants met their goal (Appendix Table A1, Column (4)) which should have led to caring roughly 0.05 Likert points more, but <em>Hard</em> cared 0.15 points <em>less</em>. Like our other measures, those in <em>Medium</em>, <em>Attainable</em> cared the most. Caring about the goal is a common measure of “goal commitment”, a point we elaborate on in Section 5.</p>
+<p>Our results across these three softer measures suggest that participants are most satisfied with the task when they have calibrated expectations and have set easy goals. For goal levels, our results suggest that <em>Attainable</em> goals are unambiguously better. Encouraging an <em>Attainable</em> goal leads to better satisfaction and has no detriment on performance (the effect is positive n.s. in our main specification, see Table 3). Yet, there is a trade-off between satisfaction and performance with regard to expectations. The <em>Medium</em> practice difficulty has slightly higher satisfaction than <em>Easy</em>, but lower performance. It is hard to quantify this trade-off. Namely, how many more tables are worth lower likelihood of recommending the task for a friend? Though we cannot pin this down, our results suggest that the welfare-maximizing expectations lie somewhere between calibrated and optimistic beliefs.</p>
+<h2 id="discussion">5  <span id="sec:Discussion" data-label="sec:Discussion"></span>Discussion</h2>
+<p>Figure 11 summarizes the relationships between expectations, goals, and performance that we study in this paper. There are reasons to believe that all of these are interrelated. In this section, we describe which of these potential causal relationships are supported by our data and which are not. Unlike usual mediation analysis, we randomize (a specific implementation of) these constructs, which allows us to draw stronger conclusions based on fewer assumptions.</p>
+<p>Expectations about performance likely influence the goals people set (arrow A) and indeed we find that to be the case. When we changed people’s expectations about their performance through the <em>Practice Difficulty</em> treatments, their goals followed. If people believe that goals affect performance, then goal-setting should feed back into expectations (arrow B). We largely don’t find support for this. Asking people to set a goal and to revise their goal up or down did not have a large impact on performance expectations. We also find that changing expectations through the <em>Practice Difficulty</em> changed performance, even absent goal-setting (arrow C).</p>
+<p>The relationship between goals and performance is more nuanced. Comparing our <em>Goal</em> and <em>No Goal</em> treatments, we find that eliciting a goal increases performance (arrow D). However, we find limited effect of revising a goal (making it either easier or harder) on average performance (arrow E). This finding contrasts with some earlier research and common wisdom which suggests either an increasing or inverse-U shaped relationship between goal level and performance. Looking at the effects of the <em>Goal Revision</em> treatments from different starting goals, induced by exogenous variation from <em>Practice Difficulty</em> (Figure 9) or by endogenous variation in original goals set (Figure 10), there is no clear inverse-U pattern with <em>Attainable</em> goals being more effective for people with high starting goals and <em>Ambitious</em> goals being more effective for people with low starting goals.</p>
+<p>Several components likely explain the discrepancy between our findings and common wisdom. First, our findings suggest that goals and performance will be positively correlated in the field even absent a causal effect of goal level on performance. This correlation could arise because expectations drive both goals and performance: people who expect to perform well set higher goals and also perform better. Because expectations are rarely measured, observers may misattribute the causal effect on performance to goals rather than to expectations. Second, it is reasonable that people infer causality from this correlation, especially given its strength. Third, many real-world factors that change goals may also directly affect expectations. For example, seeing a high-performing peer or receiving information about expected outcomes may shift both one’s expectations and the goals one sets. In addition, our evidence also suggests that ability and motivation (as captured by training performance) affect both goals and performance. In all of the above, goals and performance will be correlated even without a causal effect of goal levels. Finally, the relationship may be causal in other settings not studied here (see generalizability discussion), resulting in a more general belief about causality not supported in our data.</p>
+<p>Our results on the impact of goals on performance may seem paradoxical at first. We find that (1) setting a goal increases performance, (2) there is bunching around the goal, and (3) the goal level does not significantly change average performance. Independent of goals, we find that expectations change performance. How can all of this be true at the same time?</p>
+<p>We can think of a few coherent models that are consistent with these effects. First, a goal (any goal) can increase performance on average if it increases the marginal benefit of every completed task. This "motivational" effect could drive performance even if the goal level does not matter (in the spirit of goal-generic value described in <span class="citation" data-cites="Converse2024-st">Converse et al. (<a href="#ref-Converse2024-st" role="doc-biblioref">2024</a>)</span> or task tension in <span class="citation" data-cites="Lewin1926-qd">Lewin (<a href="#ref-Lewin1926-qd" role="doc-biblioref">1926</a>)</span> and <span class="citation" data-cites="garland1998too">Garland and Conlon (<a href="#ref-garland1998too" role="doc-biblioref">1998</a>)</span>). Second, if goals have a diminishing pulling effect on performance — pushing some marginal people to exert more effort, and perhaps stopping others at the goal, and short of what they would otherwise do — we can expect both bunching at the goal and limited influence of the goal level on aggregate performance. These effects can be modeled with some variants of expectation-based reference-dependence, and thus also explain why shifting expectations can change behavior.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> Another potential model is that the effectiveness of goals are moderated by the expectation of reaching them. Our <em>Goal Revision</em> treatments move the goal to a different point in the belief distribution, and correspondingly shift the expected probability of reaching the goal. If these effects offset each other, we shouldn’t expect the <em>Goal Revision</em> treatments to have any effect.</p>
+<p>To shed more light on how goals might have an effect on average performance without operating through the goal level, we look in more detail at the distributional effects of goal-setting in an ex-post exercise comparing the <em>No Goal</em> and <em>Baseline</em> goal treatments. Ideally, we would like to compare each person’s performance with the goal to their counterfactual performance had they not had a goal. Because of the between-subjects design, we can not do this exact exercise, but we try two approximations in Appendix Figure A7. First, on the left, we plot the performance distributions relative to the practice prediction in both the <em>Baseline</em> and <em>No Goal</em> treatments. Second, on the right, we plot the performance distributions relative to a predicted goal for each participant (the modal goal of participants in the same <em>Practice Difficulty</em> treatment and with the same practice prediction).<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> The solid line shows the density of goals in the <em>Baseline</em> goal treatment. In both figures, we see a larger mass of participants in the <em>Baseline</em> goal treatment well above the practice prediction and the predicted goal (and beyond the masses of most actual goals). Consistent with a broad motivating effect of goals, having a goal seems to continue to influence performance even after surpassing it.</p>
+<h5 id="alternative-explanations-and-limitations">Alternative Explanations and Limitations</h5>
+<p>One concern is that the weak aggregate effects of our <em>Goal Revision</em> treatments, or of goals more generally in our study, is that our participants were not committed to their goals. In particular, it could be the case that once participants revised their goals, they were less committed to these new goals. For example, if participants reported a revised goal due to experimenter demand, but were in fact committed to their original goal.</p>
+<p>From a managerial perspective, whether a lack of commitment drives our null result may not matter. Managers may want to know that asking people to revise their goals fails to improve performance, regardless of the mechanism. However, for understanding the underlying relationship between goals, expectations, and performance, it is critical to distinguish whether goal revisions lack commitment or whether committed goal revisions genuinely have limited effects on performance. Though it is difficult to come up with an empirical benchmark for sufficient commitment, below we discuss the evidence using various metrics of “goal commitment” suggested in the literature <span class="citation" data-cites="locke1988determinants hollenbeck1989investigation">(<a href="#ref-locke1988determinants" role="doc-biblioref">Locke et al. 1988</a>; <a href="#ref-hollenbeck1989investigation" role="doc-biblioref">Hollenbeck et al. 1989</a>)</span>. One metric is if participants perceive the goals as within reach. Indeed, even in the <em>Ambitious</em> arm the median participant thought there was a 67% chance they would reach their goal, and 88% believed the likelihood was at least 50%.</p>
+<p>Another way to gauge commitment is to directly ask participants if they care about the goal. We already showed above that participants reported caring the most in <em>Attainable</em>, but that is confounded with reaching the easier goals. The challenge in interpreting self-reported caring is that causality can run in both directions: caring more about a goal could lead to better performance, but better performance (especially reaching one’s goal) could also lead people to retrospectively report caring more about the goal. For example, caring is higher in <em>Attainable</em>, but participants are also more likely to reach their attainable goals. To address this concern, we analyze caring split by whether participants reached their goal. If the higher caring in <em>Attainable</em> were driven by greater commitment causing better performance, we would expect caring to be higher in <em>Attainable</em> even conditional on performance. Instead, levels of caring were similar across <em>Goal Treatments</em> conditional on reaching the goal, as well as the difference in caring between those who reached the goal and those who did not (comparing those who hit vs. did not across treatments, 2.8 vs. 3.6 in <em>Ambitious</em>, 3.0 vs. 3.8 in <em>Baseline</em>, and 3.0 vs. 3.8 in <em>Attainable</em>). This suggests that the higher average caring in <em>Attainable</em> is driven by more people reaching their goal, rather than by greater underlying commitment. The compositions of these groups differ across treatments as the goal level is varying, but we take this as reassuring evidence that levels of caring about the goal are similar across treatments. Moreover, the fact that caring responds to whether people hit their goal suggests that participants are paying attention to these goals. Consistent with this, participants are very accurate in reporting whether they reached their goal (97%-99% across <em>Goal Treatments</em>). If participants in the <em>Goal Revision</em> treatments had been thinking of their original goal instead when answering this question, accuracy would be only 86-88%. This suggests participants are thinking of their revised goal when they answer this question.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> Finally, a somewhat tautological metric of commitment is if goals affect performance. On average we find that goals improve performance, with little variation across our <em>Goal Treatments</em>. Bunching at the goal across all treatment arms shows that the goals matter, at least locally. Some individuals are solving a few more tables to hit their goal and some are stopping earlier once they’ve hit it. As we discuss more below, among people who revised their goals, we see little evidence on bunching in performance around the original goal.</p>
+<p>Overall, we take this as suggestive evidence that participants were committed to their revised goals to a similar extent as the baseline goals. Though we cannot provide an empirical benchmark, we find no strong reason to believe that participants were any less committed to the goals in our study than other lab or online settings. We discuss below how this level of commitment likely differs from field settings with higher stakes. It is possible that in high-commitment settings, commitment to revised goals may differ from commitment to baseline goals, though we do not find evidence of this in our setting.</p>
+<p>Another question is whether eliciting beliefs about performance has a similar effect to setting a goal. That is, perhaps just asking people to think more about the task and their expected performance causes them to care and do more, regardless of whether or not they set a goal. To address this, we only elicited expected performance for half of respondents in our <em>No Goal</em> treatment. We find that eliciting expectations does not significantly increase average performance (coefficient 0.36, s.e. 0.48) (Appendix Table A3). Overall, 25% of participants in the <em>No Goal</em> group reported having a goal, which means that this task naturally prompts goal-setting for some participants, even if a minority of them.</p>
+<p>One challenge we face in our study is that we want to directly manipulate expectations of own performance while keeping everything else constant. This is impossible as expectations are a psychological construct and cannot be directly manipulated (see e.g. <span class="citation" data-cites="Simonsohn2024-vl">(<a href="#ref-Simonsohn2024-vl" role="doc-biblioref">Simonsohn et al. 2024</a>)</span>). The way we introduce variation in expectations is through practice difficulty, which did change elicited expected performance. However, we acknowledge that it may have changed other things as well. For example, it’s possible that the <em>Hard</em> practice made participants frustrated with us. Indeed, they are slightly less likely to finish the experiment (1pp less than <em>Medium</em>, see Appendix Table A1) and were less satisfied with the task based on our post-task measures. However, even in the hard practice, more than half of participants would recommend the task to a friend. Though we can never rule out every possible alternative, the richness of the results convince us that expectations are a key channel, if not the only one.</p>
+<p>In this paper, we focus on self-set rather than experimenter-given goals. Thus, our estimates are an intent-to-treat, as participants can choose not to comply with our treatment conditions.</p>
+<p>First, our comparison between the <em>Goal</em> and <em>No Goal</em> treatments is the causal effect of eliciting a goal. If participants in the <em>No Goal</em> treatment also set goals, then the estimated treatment effect is a lower bound estimate on the impact of setting a goal. Indeed, after the task, 25% of participants in the <em>No Goal</em> treatment reported that they had a goal for their performance. Non-compliance in the <em>Goal</em> treatments was much lower; only 3% of participants did not set a goal when asked. What predicts spontaneous goal-setting in the <em>No Goal</em> treatment? In Column (1) of Appendix Table A5, we show that eliciting expectations increased goal-setting in the <em>No Goal</em> treatment by 12pp (s.e. 3pp). We also find that participants in the <em>Hard</em> practice were 6pp (s.e. 3pp) less likely to spontaneously set a goal than those in the <em>Medium</em> practice. In Column (2), we separately estimate performance of participants in the <em>Baseline</em> goal treatment and (endogenous) goal setters in the <em>No Goal</em> treatment, relative to (endogenous) non-goal setters in the <em>No Goal</em> treatment. Relative to non-goal setters in the <em>No Goal</em> treatment, participants in the <em>Baseline</em> goal treatment solved 1.67 (s.e. 0.37) more tables. Column (3) reports IV (2SLS) estimates that instrument having a goal with <em>Goal</em> assignment; the estimated local average treatment effect is 1.05 additional tables solved (s.e. = 0.46) for compliers. Although the choice to set a goal in the <em>No Goal</em> treatment is endogenous, 1.05-1.67 tables might be a reasonable upper bound on the impact of setting a goal.</p>
+<p>Second, we estimate the impact of asking participants to revise a self-set goal in the <em>Goal Revision</em> treatments. Of those asked to revise, 70% did. The 30% who chose not to revise their goal tended to have lower original goals than the revisers; 22% had a goal of 0 or 1 table (compared to only 5% of revisers). To the extent that these non-revisers would have responded to our treatment had they indeed revised their goals, our estimates are attenuated effects of the true causal effect of revising a goal.</p>
+<p>One concern is that the original goal (before revision) serves as an alternative reference point or goal that participants may have been focused on. In Appendix Figure A8, we plot the distribution of performance in the <em>Goal Revision</em> treatments relative to final goal (left) and original goal (right) for the 70% of participants who indeed revised their goal. We see visual evidence of bunching at the final goal (left), but little evidence of bunching around the original goal (right).<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p>Another potential concern is that the practice prediction we gave to participants served as a second reference point that diminished the meaning of the goal. However, Appendix Figure A9 shows little evidence of bunching in performance around the practice prediction in both the <em>Goal</em> and <em>No Goal</em> treatments.</p>
+<p>This study has some limitations. First, unlike in our setting, people often set goals for tasks they care a lot about. In these situations they set goals because they fail to operate ideally on their own or need the goal to serve as an extra push. They believe that setting a goal will change their performance, and they do so because they want to behave differently. For example, saving for retirement is important, but giving up current consumption is hard. A savings goal may help. In our setting, it seems less likely that people care greatly about solving more tables. In order to make the setting resemble the dynamics of real-world scenarios we chose a tedious task, created temptations (with the games and need to actively choose each time), and added the piece-rate bonus. We tried to keep it high enough so that most people would want to do more even though it is tedious, but low enough so that they do not find the payment so motivating that they will work the entire time.</p>
+<p>Beyond just caring about the goal, comparing our setting to that of marathon runners <span class="citation" data-cites="Allen2017-yv">(<a href="#ref-Allen2017-yv" role="doc-biblioref">Allen et al. 2017</a>)</span> helps to think when our results may generalize. Marathon runners have much more experience with the task and hence should have a better sense of their performance without a goal; they also may know how different running goals affect their performance; they are able to adjust their goal as they go, which participants in our study could not do; and as above, marathon runners inherently care more about their goal as race times can be part of their identity. Overall, these are very different settings and these differences may matter. Our setting is closer to a common scenario of daily short tasks, with which people do not have much experience, are unsure about how goals may affect their performance, and are not tied to their identity.</p>
+<h2 id="conclusion">6  <span id="sec:Conclusion" data-label="sec:Conclusion"></span>Conclusion</h2>
+<p>In this paper, we present evidence on the relationship between goals, expectations, and performance. Understanding these relationships is important for successful motivation. In an online real-effort task, we find that the goals people set reflect their expectations. Changing the difficulty of a practice round changes expectations about performance on the task, the goals people set, and their actual performance. Eliciting a goal for performance increases the amount of work participants do. However, revising the goal level has minimal impact on aggregate performance.</p>
+<p>Our study provides insight into the effectiveness of goal-setting in improving performance. In many workplaces, managers want to motivate employees to do more. Common techniques range from payment by output to bonuses and quotas <span class="citation" data-cites="misra2019selling">(<a href="#ref-misra2019selling" role="doc-biblioref">Misra 2019</a>)</span>. However, in many instances, employees choose their effort level for themselves, and it is the manager’s job to motivate them through softer techniques. Although generalizing from one study should be done with care, the lessons from our study suggest that a mix of changing expectations (easier training, or other ways to lead people to believe they can do more) and encouraging goal-setting of any level are the best combination for performance enhancement.</p>
+<p>Though people commonly use goals as a form of self-motivation, our findings suggest that people cannot fool themselves into expecting and doing more simply by choosing a higher goal. Our local bunching results around the goal suggest that there may be scope for improvements with highly personalized goals, but with a miscalibration this could backfire. Setting a goal just higher than what you would have done otherwise could push you to perform more. But a slight miscalibration could mean that the goal is just below what you would have done otherwise. The suggestive risk is that people will then stop short of what they would have done had they not had a goal at all.</p>
+<p>We don’t find evidence for lack of commitment as a key mechanism driving our small goal level effects. Nevertheless, if the effects we observe were driven by a lack of commitment, the managerial implication would be that goals are “sticky”: simply asking for a different goal is unlikely to improve performance. In our preferred interpretation, changes in goals fail to change performance unless expectations shift alongside them; under the lack of commitment explanation, they fail because the goals are not truly internalized. In either case, changing expectations arises as a more promising avenue for motivating behavior change.</p>
+<p>Overall, in our setting, credibly setting high expectations while encouraging goal-setting leads to the best performance, while setting calibrated expectations and encouraging attainable goals leads to the highest ex-post satisfaction. An optimal point for a decision maker probably lies somewhere in between: somewhat optimistic expectations with an attainable goal.</p>
+<figure id="fig:experimental-design">
+<img src="img/exp_design.png" />
+<figcaption>Figure 1: Experimental Design</figcaption>
+</figure>
+<figure id="fig:pct_chance_reach_goal" data-latex-placement="ht!">
+<img src="img/pct_chance_reach_goal.png" />
+<figcaption>Figure 2: Expected likelihood of reaching the goal</figcaption>
+</figure>
+<figure id="fig:beliefs_practicedifficulty" data-latex-placement="ht!">
+<img src="img/Fig-expectations-by-practice-group.png" />
+<figcaption>Figure 3: Expectations by <em>Practice Difficulty</em></figcaption>
+</figure>
+<figure id="fig:main-q1">
+<img src="img/Fig-effects-beliefs-and-goals.png" />
+<figcaption>Figure 4: Treatment effects on goals and expectations</figcaption>
+</figure>
+<figure id="fig:pct_chance_reach_goal_by_goallevel" data-latex-placement="ht!">
+<img src="img/Fig-effects-pct-chance-reach-goal.png" />
+<figcaption>Figure 5: Expected likelihood of reaching the goal across goal treatments</figcaption>
+</figure>
+<figure id="fig:goal-corr">
+<img src="img/Fig-goal-correlations.png" />
+<figcaption>Figure 6: Correlation between self-set goals and performance</figcaption>
+</figure>
+<figure id="fig:main-q2">
+<img src="img/Fig-effects-performance.png" />
+<figcaption>Figure 7: Treatment effects on performance</figcaption>
+</figure>
+<figure id="fig:bunching">
+<img src="img/bunching.png" />
+<figcaption>Figure 8: Bunching in performance around the goal</figcaption>
+</figure>
+<figure id="fig:num-tables-goal-prac" data-latex-placement="ht!">
+<img src="img/Fig-tables-solved-by-goal-level-practice-group.png" />
+<figcaption>Figure 9: Number of tables correct by <em>Practice Difficulty</em> and <em>Goal Elicitation</em> treatment groups</figcaption>
+</figure>
+<figure id="fig:simpsons">
+<img src="img/Simpsons.png" />
+<figcaption>Figure 10: Relationship between endogenous goals and performance</figcaption>
+</figure>
+<figure id="fig:goals-expectations-diagram">
+
+<figcaption>Figure 11: Relationship between expectations, goals, and performance</figcaption>
+</figure>
+<div id="tab:table1">
+<table>
+<caption>Table 1: Descriptive statistics</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Common table</td>
+<td style="text-align: center;">Common table</td>
+<td style="text-align: center;">Practice</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Practice group</td>
+<td style="text-align: left;">Goal level</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">correct</td>
+<td style="text-align: center;">prediction</td>
+<td style="text-align: center;">prediction</td>
+<td style="text-align: center;">Goal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">402</td>
+<td style="text-align: center;">71.6%</td>
+<td style="text-align: center;">22.4</td>
+<td style="text-align: center;">8.2</td>
+<td style="text-align: center;">5.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">363</td>
+<td style="text-align: center;">72.5%</td>
+<td style="text-align: center;">22.2</td>
+<td style="text-align: center;">8.5</td>
+<td style="text-align: center;">7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">345</td>
+<td style="text-align: center;">73.0%</td>
+<td style="text-align: center;">23.0</td>
+<td style="text-align: center;">8.4</td>
+<td style="text-align: center;">10.0</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">No goal</td>
+<td style="text-align: center;">330</td>
+<td style="text-align: center;">74.9%</td>
+<td style="text-align: center;">23.8</td>
+<td style="text-align: center;">8.6</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">397</td>
+<td style="text-align: center;">75.8%</td>
+<td style="text-align: center;">23.4</td>
+<td style="text-align: center;">14.3</td>
+<td style="text-align: center;">8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">371</td>
+<td style="text-align: center;">79.0%</td>
+<td style="text-align: center;">24.8</td>
+<td style="text-align: center;">15.1</td>
+<td style="text-align: center;">11.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">397</td>
+<td style="text-align: center;">76.1%</td>
+<td style="text-align: center;">24.2</td>
+<td style="text-align: center;">14.2</td>
+<td style="text-align: center;">14.6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">No goal</td>
+<td style="text-align: center;">390</td>
+<td style="text-align: center;">74.4%</td>
+<td style="text-align: center;">23.0</td>
+<td style="text-align: center;">14.1</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">377</td>
+<td style="text-align: center;">74.3%</td>
+<td style="text-align: center;">22.8</td>
+<td style="text-align: center;">27.0</td>
+<td style="text-align: center;">14.9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">392</td>
+<td style="text-align: center;">69.9%</td>
+<td style="text-align: center;">22.2</td>
+<td style="text-align: center;">27.6</td>
+<td style="text-align: center;">20.8</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">372</td>
+<td style="text-align: center;">75.0%</td>
+<td style="text-align: center;">23.5</td>
+<td style="text-align: center;">28.3</td>
+<td style="text-align: center;">26.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">No goal</td>
+<td style="text-align: center;">393</td>
+<td style="text-align: center;">75.8%</td>
+<td style="text-align: center;">23.9</td>
+<td style="text-align: center;">28.0</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">4,529</td>
+<td style="text-align: center;">74.3%</td>
+<td style="text-align: center;">23.3</td>
+<td style="text-align: center;">17.0</td>
+<td style="text-align: center;">13.2</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;">p-value Wald test: Practice group</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">&lt;0.01</td>
+<td style="text-align: center;">&lt;0.01</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align: left;">p-value Wald test: Goal level</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.65</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">&lt;0.01</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows participant counts and balance tests between treatment arms. The table also summarizes the treatment-induced variation in practice predictions and goals. N designates the number of participants who consented and completed the first common practice table in each treatment. Common table correct is the solving success rate on the common table. Common table prediction is the predicted performance on the main task based on the common table only. Practice prediction is the predicted performance on the main task using all practice tables. Goal shows that average goal that participants set within each treatment. The Wald test p-values test whether <em>Practice Difficulty</em> and <em>Goal Level</em> indicators have a jointly significant effect on the column outcome.</p>
+<div id="tab:expectations">
+<table>
+<caption>Table 2: Goals and Expectations</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Likelihood of</td>
+<td style="text-align: center;">Median of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Goal</td>
+<td style="text-align: center;">Reaching Goal</td>
+<td style="text-align: center;">Belief Distribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-3.83<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.22</td>
+<td style="text-align: center;">-4.70<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.35)</td>
+<td style="text-align: center;">(1.05)</td>
+<td style="text-align: center;">(0.39)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">9.54<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">1.19</td>
+<td style="text-align: center;">9.15<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.50)</td>
+<td style="text-align: center;">(0.99)</td>
+<td style="text-align: center;">(0.47)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Attainable Goal</td>
+<td style="text-align: center;">-3.82<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">4.82<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-2.12<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.39)</td>
+<td style="text-align: center;">(0.91)</td>
+<td style="text-align: center;">(0.46)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambitious Goal</td>
+<td style="text-align: center;">3.46<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-14.95<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.13</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.50)</td>
+<td style="text-align: center;">(1.09)</td>
+<td style="text-align: center;">(0.49)</td>
+</tr>
+<tr>
+<td style="text-align: left;">No Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-0.67</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.62)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">3011</td>
+<td style="text-align: center;">3011</td>
+<td style="text-align: center;">3511</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean of Dep. Var.</td>
+<td style="text-align: center;">13.28</td>
+<td style="text-align: center;">74.77</td>
+<td style="text-align: center;">18.80</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.28</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from an OLS regression of goals and expectations on indicators for the <em>Practice Difficulty</em> treatment (<em>Hard</em>, <em>Easy</em> relative to <em>Medium</em>), <em>Goal Elicitation</em> treatment (<em>Attainable</em>, <em>Ambitious</em>, and <em>No Goal</em> relative to <em>Baseline</em>). All regressions control for skill with an indicator for correctly solving the common practice table and predicted performance based on the common practice table. Sample limited to respondents who reported monotonic beliefs and, in Columns (1) and (3), to the goal treatments only. <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+<div id="tab:performance">
+<table>
+<caption>Table 3: Performance</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+<td style="text-align: center;">(4)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Number of</td>
+<td style="text-align: center;">Time Spent</td>
+<td style="text-align: center;">Attempted 2+</td>
+<td style="text-align: center;">Number of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Tables Correct</td>
+<td style="text-align: center;">on Main Task</td>
+<td style="text-align: center;">Tables</td>
+<td style="text-align: center;">Tables Correct</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-1.39<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.91<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.05<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.83<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.30)</td>
+<td style="text-align: center;">(0.19)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.29)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">0.51<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;">0.55<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">0.04<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.06</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.29)</td>
+<td style="text-align: center;">(0.17)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.27)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Attainable Goal</td>
+<td style="text-align: center;">0.34</td>
+<td style="text-align: center;">0.31</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.41</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.34)</td>
+<td style="text-align: center;">(0.20)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.32)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambitious Goal</td>
+<td style="text-align: center;">-0.21</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">-0.00</td>
+<td style="text-align: center;">-0.13</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.35)</td>
+<td style="text-align: center;">(0.21)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.33)</td>
+</tr>
+<tr>
+<td style="text-align: left;">No Goal</td>
+<td style="text-align: center;">-0.77<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">-0.34</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">-0.87<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.34)</td>
+<td style="text-align: center;">(0.21)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.33)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">3941</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean of Dep. Var.</td>
+<td style="text-align: center;">12.31</td>
+<td style="text-align: center;">9.23</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">14.08</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.09</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from an OLS regression of performance on indicators for the <em>Practice Difficulty</em> treatment (<em>Hard</em>, <em>Easy</em> relative to <em>Medium</em>), <em>Goal Elicitation</em> treatment (<em>Attainable</em>, <em>Ambitious</em>, and <em>No Goal</em> relative to <em>Baseline</em>). All regressions control for skill with an indicator for correctly solving the common practice table and predicted performance based on common practice table. <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+<div class="center">
+<p><span> </span><em>Online Appendix, Not For Publication</em><span> </span></p>
+</div>
+<div class="center">
+<p><span>Goals, Expectations, and Performance</span></p>
+</div>
+<div class="center">
+<p><span>Avner Strulov-Shlain Alex Wellsjo</span></p>
+</div>
+<h2 id="a-appendix-figures">A  Appendix Figures</h2>
+<figure id="fig:bunching-goal" data-latex-placement="ht!">
+<img src="img/Fig-bunching-histograms-around-goal-by-goal-level-practice-group.png" />
+<figcaption>Figure A1: Bunching in performance around the goal, by treatment</figcaption>
+</figure>
+<figure id="fig:beliefs_goal_nogoalbaseline" data-latex-placement="ht!">
+<img src="img/Fig-expectations-by-goal-level.png" />
+<figcaption>Figure A2: Expectations across <em>Goal Elicitation</em> treatments</figcaption>
+</figure>
+<figure id="fig:cdf-num-tables-completed">
+<img src="img/Fig-effects-num-tables-complete-cdf.png" />
+<figcaption>Figure A3: Cumulative distribution function of number of tables solved</figcaption>
+</figure>
+<figure id="fig:cdf-minutes-main-task">
+<img src="img/Fig-effects-minutes-on-main-task-cdf.png" />
+<figcaption>Figure A4: Cumulative distribution function of minutes spent on tables</figcaption>
+</figure>
+<figure id="fig:ex-post">
+<img src="img/Fig-effects-ex-post-intercept-added.png" />
+<figcaption>Figure A5: Post-task measures</figcaption>
+</figure>
+<figure id="fig:caring-nonparam">
+<img src="img/Fig-caring-by-relative-performance-trimmed.png" />
+<figcaption>Figure A6: Caring about the goal by ex-post performance</figcaption>
+</figure>
+<figure id="fig:perf-rel-predicted-and-goal">
+<img src="img/Fig-performance-rel-practicepred-hist-merged.png" />
+<figcaption>Figure A7: Performance relation to practice prediction and predicted goal</figcaption>
+</figure>
+<figure id="fig:app-bunching-revisers">
+<img src="img/bunching_revisers.png" />
+<figcaption>Figure A8: Bunching in performance around original and final goals</figcaption>
+</figure>
+<figure id="fig:bunching-practice-pred">
+<img src="img/Fig-bunching-histograms-around-practicepred-by-goal-level-goal-v-nogoal.png" />
+<figcaption>Figure A9: Bunching in performance around practice prediction</figcaption>
+</figure>
+<h2 id="b-appendix-tables">B  Appendix Tables</h2>
+<div class="landscape">
+<div id="tab:app_performance">
+<table>
+<caption>Table A1: Additional performance measures</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+<td style="text-align: center;">(4)</td>
+<td style="text-align: center;">(5)</td>
+<td style="text-align: center;">(6)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Number of</td>
+<td style="text-align: center;">Time Spent</td>
+<td style="text-align: center;">Bonus</td>
+<td style="text-align: center;">Hit</td>
+<td style="text-align: center;">Finished</td>
+<td style="text-align: center;">Number of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Tables Attempted</td>
+<td style="text-align: center;">on Video Games</td>
+<td style="text-align: center;">Earned</td>
+<td style="text-align: center;">Goal</td>
+<td style="text-align: center;">Experiment</td>
+<td style="text-align: center;">Tables Correct</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-1.76<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">0.77<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.07<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">0.07<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.01<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.35)</td>
+<td style="text-align: center;">(0.19)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">1.15<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.43<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">0.02<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;">-0.35<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.34)</td>
+<td style="text-align: center;">(0.17)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Attainable Goal</td>
+<td style="text-align: center;">0.35</td>
+<td style="text-align: center;">-0.33</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.16<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.01<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;">0.73<span class="math inline">\(^{**}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.39)</td>
+<td style="text-align: center;">(0.21)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.30)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambitious Goal</td>
+<td style="text-align: center;">-0.08</td>
+<td style="text-align: center;">-0.14</td>
+<td style="text-align: center;">-0.01</td>
+<td style="text-align: center;">-0.12<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.01</td>
+<td style="text-align: center;">0.24</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.41)</td>
+<td style="text-align: center;">(0.21)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;">(0.30)</td>
+</tr>
+<tr>
+<td style="text-align: left;">No Goal</td>
+<td style="text-align: center;">-0.95<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">-0.04<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-0.02<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.39)</td>
+<td style="text-align: center;">(0.21)</td>
+<td style="text-align: center;">(0.02)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.01)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Practice Group <span class="math inline">\(\times\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Original Goal Bins</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sample</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;"><em>Goal</em> &amp; Has</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;"><em>Goal</em> &amp; Has</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Original Goal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">3316</td>
+<td style="text-align: center;">4529</td>
+<td style="text-align: center;">3315</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean</td>
+<td style="text-align: center;">15.32</td>
+<td style="text-align: center;">3.62</td>
+<td style="text-align: center;">0.64</td>
+<td style="text-align: center;">0.61</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">12.74</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.31</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from an OLS regression of number of tables attempted (unconditional on getting the correct answer), time spent on video games, the earned bonus, whether the goal was hit, and whether the participant completed the experiment on indicators for the <em>Practice Difficulty</em> treatment (<em>Hard</em>, <em>Easy</em> relative to <em>Medium</em>), <em>Goal Elicitation</em> treatment (<em>Attainable</em>, <em>Ambitious</em>, and <em>No Goal</em> relative to <em>Baseline</em>). In Column (6), we regress the number of tables correct on indicators for the <em>Goal Revision</em> treatments as well as interactions of <em>Practice Difficulty</em> with bins of original goal (0-4, 5-9, ..., 40+). All regressions control for skill with an indicator for correctly solving the common practice table and predicted performance based on the common practice table. Columns 3 and 6 are limited to those who were in the goal treatment and set either a final goal (Column 3) or an original goal (Column 6). <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+</div>
+<div id="tab:app_goal_v_practicepred">
+<table>
+<caption>Table A2: Goal-setting across <em>Practice Difficulty</em> and <em>Goal Elicitation</em> treatments </caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Goal / Prac.</td>
+<td style="text-align: center;">% Goal &lt; Prac.</td>
+<td style="text-align: center;">% Goal = Prac.</td>
+<td style="text-align: center;">% Goal &gt; Prac.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Practice Group</td>
+<td style="text-align: left;">Goal Level</td>
+<td style="text-align: center;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: center;">Goal</td>
+<td style="text-align: center;">Pred. Ratio</td>
+<td style="text-align: center;">Pred.</td>
+<td style="text-align: center;">Pred.</td>
+<td style="text-align: center;">Pred.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">402</td>
+<td style="text-align: center;">5.1</td>
+<td style="text-align: center;">0.63</td>
+<td style="text-align: center;">66.9%</td>
+<td style="text-align: center;">9.45%</td>
+<td style="text-align: center;">23.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">363</td>
+<td style="text-align: center;">7.3</td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;">53.2%</td>
+<td style="text-align: center;">19.6%</td>
+<td style="text-align: center;">27.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">345</td>
+<td style="text-align: center;">10.0</td>
+<td style="text-align: center;">1.16</td>
+<td style="text-align: center;">34.2%</td>
+<td style="text-align: center;">10.1%</td>
+<td style="text-align: center;">55.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">397</td>
+<td style="text-align: center;">8.3</td>
+<td style="text-align: center;">0.57</td>
+<td style="text-align: center;">78.1%</td>
+<td style="text-align: center;">6.05%</td>
+<td style="text-align: center;">15.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">371</td>
+<td style="text-align: center;">11.5</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">65.0%</td>
+<td style="text-align: center;">14.8%</td>
+<td style="text-align: center;">20.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Medium Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">397</td>
+<td style="text-align: center;">14.6</td>
+<td style="text-align: center;">1.30</td>
+<td style="text-align: center;">40.6%</td>
+<td style="text-align: center;">8.8%</td>
+<td style="text-align: center;">50.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Attainable</td>
+<td style="text-align: center;">377</td>
+<td style="text-align: center;">14.9</td>
+<td style="text-align: center;">0.57</td>
+<td style="text-align: center;">83.0%</td>
+<td style="text-align: center;">5.3%</td>
+<td style="text-align: center;">11.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Baseline</td>
+<td style="text-align: center;">392</td>
+<td style="text-align: center;">20.8</td>
+<td style="text-align: center;">0.79</td>
+<td style="text-align: center;">69.6%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">17.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: left;">Ambitious</td>
+<td style="text-align: center;">372</td>
+<td style="text-align: center;">26.2</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">50.3%</td>
+<td style="text-align: center;">8.1%</td>
+<td style="text-align: center;">41.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">3,416</td>
+<td style="text-align: center;">13.2</td>
+<td style="text-align: center;">0.86</td>
+<td style="text-align: center;">60.5%</td>
+<td style="text-align: center;">10.5%</td>
+<td style="text-align: center;">29.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows descriptive statistics for the goal set, the ratio of goals to practice predictions, % of individuals with goals less than practice predictions, the % of individuals with goals equal to practice predictions, the % of individuals with goals greater than practice predictions, grouped by <em>Practice Difficulty</em> and <em>Goal Elicitation</em>. Goals are winsorized at 100.</p>
+<div id="tab:app_no_goal">
+<table>
+<caption>Table A3: Effects in the <em>No Goal</em> group</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Median of</td>
+<td style="text-align: center;">Number of</td>
+<td style="text-align: center;">Number of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Belief Distribution</td>
+<td style="text-align: center;">Tables Correct</td>
+<td style="text-align: center;">Tables Correct</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-4.01<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-1.74<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-1.77<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.22)</td>
+<td style="text-align: center;">(0.61)</td>
+<td style="text-align: center;">(0.61)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">7.21<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">0.40</td>
+<td style="text-align: center;">0.35</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.28)</td>
+<td style="text-align: center;">(0.57)</td>
+<td style="text-align: center;">(0.57)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Expectations Elicited</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.36</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.48)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">474</td>
+<td style="text-align: center;">1113</td>
+<td style="text-align: center;">1113</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean of Dep. Var.</td>
+<td style="text-align: center;">19.87</td>
+<td style="text-align: center;">11.77</td>
+<td style="text-align: center;">11.77</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from an OLS regression of the median of the participant’s belief distribution (Column 1) and number of tables solved (Columns 2-3) on indicators for <em>Practice Difficulty</em> treatment (<em>Hard</em>, <em>Easy</em> relative to <em>Medium</em>) and an indicator for whether performance expectations were elicited. Sample is the <em>No Goal</em> treatment. <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+<div class="landscape">
+<div id="tab:app_preregistered">
+<table>
+<caption>Table A4: Pre-registered analyses</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+<td style="text-align: center;">(4)</td>
+<td style="text-align: center;">(5)</td>
+<td style="text-align: center;">(6)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Number of</td>
+<td style="text-align: center;">Number</td>
+<td style="text-align: center;">Likelihood of</td>
+<td style="text-align: center;">Likelihood</td>
+<td style="text-align: center;">Median of</td>
+<td style="text-align: center;">Median of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Tables Correct</td>
+<td style="text-align: center;">Tables Correct</td>
+<td style="text-align: center;">Reaching Goal</td>
+<td style="text-align: center;">Reaching Goal</td>
+<td style="text-align: center;">Belief Distribution</td>
+<td style="text-align: center;">Belief Distribution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-1.18<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-1.75<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.22</td>
+<td style="text-align: center;">4.17<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">-4.79<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-4.42<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.43)</td>
+<td style="text-align: center;">(0.61)</td>
+<td style="text-align: center;">(1.05)</td>
+<td style="text-align: center;">(1.71)</td>
+<td style="text-align: center;">(0.41)</td>
+<td style="text-align: center;">(0.77)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">0.79<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">1.19</td>
+<td style="text-align: center;">2.71<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;">9.47<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">10.35<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.40)</td>
+<td style="text-align: center;">(0.57)</td>
+<td style="text-align: center;">(0.99)</td>
+<td style="text-align: center;">(1.61)</td>
+<td style="text-align: center;">(0.50)</td>
+<td style="text-align: center;">(0.86)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Attainable Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">4.82<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">8.32<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-2.10<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-1.52<span class="math inline">\(^{**}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.91)</td>
+<td style="text-align: center;">(1.60)</td>
+<td style="text-align: center;">(0.46)</td>
+<td style="text-align: center;">(0.71)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambitious Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-14.95<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-12.79<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;">-0.13</td>
+<td style="text-align: center;">0.54</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(1.09)</td>
+<td style="text-align: center;">(1.90)</td>
+<td style="text-align: center;">(0.49)</td>
+<td style="text-align: center;">(0.77)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline Goal Treatment</td>
+<td style="text-align: center;">0.77<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.34)</td>
+<td style="text-align: center;">(0.59)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice <span class="math inline">\(\times\)</span> Baseline Goal Treatment</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.81)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice <span class="math inline">\(\times\)</span> Baseline Goal Treatment</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1.14</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.86)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice <span class="math inline">\(\times\)</span> Attainable Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-3.12</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-1.66</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(2.15)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(1.18)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice <span class="math inline">\(\times\)</span> Ambitious Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-1.28</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-0.96</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(2.60)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(1.26)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice <span class="math inline">\(\times\)</span> Attainable Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-7.52<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-0.09</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(2.32)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(1.00)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice <span class="math inline">\(\times\)</span> Ambitious Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-5.42<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">-1.08</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(2.75)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(1.07)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sample</td>
+<td style="text-align: center;"><em>Baseline</em></td>
+<td style="text-align: center;"><em>Baseline</em></td>
+<td style="text-align: center;"><em>Goal</em> Tx,</td>
+<td style="text-align: center;"><em>Goal</em> Tx,</td>
+<td style="text-align: center;"><em>Goal</em> Tx,</td>
+<td style="text-align: center;"><em>Goal</em> Tx,</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">&amp; <em>No Goal</em></td>
+<td style="text-align: center;">&amp; <em>No Goal</em></td>
+<td style="text-align: center;">Monotone</td>
+<td style="text-align: center;">Monotone</td>
+<td style="text-align: center;">Monotone</td>
+<td style="text-align: center;">Monotone</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">beliefs</td>
+<td style="text-align: center;">beliefs</td>
+<td style="text-align: center;">beliefs</td>
+<td style="text-align: center;">beliefs</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">2239</td>
+<td style="text-align: center;">2239</td>
+<td style="text-align: center;">3011</td>
+<td style="text-align: center;">3011</td>
+<td style="text-align: center;">3037</td>
+<td style="text-align: center;">3037</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean of Dep. Var.</td>
+<td style="text-align: center;">12.11</td>
+<td style="text-align: center;">12.11</td>
+<td style="text-align: center;">74.77</td>
+<td style="text-align: center;">74.77</td>
+<td style="text-align: center;">18.63</td>
+<td style="text-align: center;">18.63</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.14</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.30</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from pre-registered OLS regressions. In Columns 1 and 2, we regress the number of tables completed on <em>Practice Difficulty</em> levels within our <em>Baseline</em> goal treatment (pooled in Column 1, across <em>Practice Difficulty</em> levels in Column 2). In Columns 3 and 4, we regress the likelihood of reaching a goal on <em>Practice Difficulty</em> and <em>Goal Elicitation</em> treatment indicators (pooled in Column 3, across <em>Practice Difficulty</em>-<em>Goal Elicitation</em> pairs in Column 4). In Columns 5 and 6, we regress the median of a participant’s belief distribution on on <em>Practice Difficulty</em> and <em>Goal Elicitation</em> treatment indicators (pooled in Column 5, across <em>Practice Difficulty</em>-<em>Goal Elicitation</em> pairs in Column 6). <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+</div>
+<div id="tab:app_no_goal_noncompliers">
+<table>
+<caption>Table A5: Goal-setting in the <em>No Goal</em> group</caption>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1)</td>
+<td style="text-align: center;">(2)</td>
+<td style="text-align: center;">(3)</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">No Goal</td>
+<td style="text-align: center;">Number of</td>
+<td style="text-align: center;">Number of</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Non-compliance</td>
+<td style="text-align: center;">Tables Correct</td>
+<td style="text-align: center;">Tables Correct</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">OLS</td>
+<td style="text-align: center;">OLS</td>
+<td style="text-align: center;">IV</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hard Practice</td>
+<td style="text-align: center;">-0.06<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">-1.08<span class="math inline">\(^{**}\)</span></td>
+<td style="text-align: center;">-1.15<span class="math inline">\(^{***}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.03)</td>
+<td style="text-align: center;">(0.43)</td>
+<td style="text-align: center;">(0.43)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Easy Practice</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.73<span class="math inline">\(^{*}\)</span></td>
+<td style="text-align: center;">0.77<span class="math inline">\(^{*}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.03)</td>
+<td style="text-align: center;">(0.40)</td>
+<td style="text-align: center;">(0.40)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Expectations Elicited</td>
+<td style="text-align: center;">0.12<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.03)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Baseline Goal Treatment</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1.67<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.37)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Had Goal in <em>No Goal</em></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">3.65<span class="math inline">\(^{***}\)</span></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.50)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Had Goal</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1.05<span class="math inline">\(^{**}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">(0.46)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skill</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sample</td>
+<td style="text-align: center;"><em>No Goal</em></td>
+<td style="text-align: center;"><em>Baseline &amp; No Goal</em></td>
+<td style="text-align: center;"><em>Baseline &amp; No Goal</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Observations</td>
+<td style="text-align: center;">1113</td>
+<td style="text-align: center;">2239</td>
+<td style="text-align: center;">2239</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mean of Dep. Var.</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">12.11</td>
+<td style="text-align: center;">12.11</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Notes:</em> The table shows the estimated coefficients and robust standard errors from OLS regressions in Columns 1 and 2 and IV (2SLS) regression in Column 3. In Column 1, we regress an indicator for the participant setting their own goal in the <em>No Goal</em> treatment on indicators for <em>Practice Difficulty</em> treatment (<em>Hard</em>, <em>Easy</em> relative to <em>Medium</em>) and whether performance expectations were elicited. Sample limited to the <em>No Goal</em> treatments. In Column 2, we regress the number of tables solved on indicators for <em>Practice Difficulty</em>, an indicator for participants who set a goal in the <em>No Goal</em> treatment, and an indicator for the goal treatment. In Column 3, we regress the number of tables solved on an indicator for having a goal (in either treatment), controlling for skill and <em>Practice Difficulty</em>. We instrument having a goal with the goal treatment. Sample limited to the <em>No Goal</em> and <em>Baseline Goal</em> treatments. We code the 4% of <em>No Goal</em> participants who did not respond to the question about goal-setting as having no goal. <span class="math inline">\(^{*}\)</span> <span class="math inline">\(p&lt;0.1\)</span>, <span class="math inline">\(^{**}\)</span> <span class="math inline">\(p&lt;0.05\)</span>, <span class="math inline">\(^{***}\)</span> <span class="math inline">\(p&lt;0.01\)</span>.</p>
+<h2 id="sec:Experiment-screenshots">C  Experiment Instructions</h2>
+<h3 id="c.1-introduction">C.1  Introduction</h3>
+<figure data-latex-placement="h!">
+<img src="img/a_welcome.png" />
+<figcaption>Welcome and Consent Page</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/b_intro.png" />
+<figcaption>Experiment instructions</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/c_intro_cont.png" />
+<figcaption>Experiment instructions continued</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/d_attention_check.png" />
+<figcaption>Attention check</figcaption>
+</figure>
+<h3 id="c.2-practice">C.2  Practice</h3>
+<figure data-latex-placement="h!">
+<img src="img/e_counting_explanation.png" />
+<figcaption>Explanation of counting ones</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/f1_practice.png" />
+<figcaption>Practice screen: common table</figcaption>
+</figure>
+<figure id="fig:screenshot-difficulty-groups" data-latex-placement="h!">
+<img src="img/f2_practice_difficulty_levels.png" />
+<figcaption>Figure C7: Practice tables across difficulty levels</figcaption>
+</figure>
+<h3 id="c.3-practice-results-goal-elicitation">C.3  Practice Results &amp; Goal Elicitation</h3>
+<figure id="fig:screenshot-predicted-goal" data-latex-placement="h!">
+<img src="img/g1_post_practice_goal.png" />
+<figcaption>Figure C8: Post-practice screen (Goal treatment)</figcaption>
+</figure>
+<figure id="fig:screenshot-predicted-nogoal" data-latex-placement="h!">
+<img src="img/g2_post_practice_nogoal.png" />
+<figcaption>Figure C9: Post-practice screen (No Goal treatment)</figcaption>
+</figure>
+<figure id="fig:screenshot-revise-up" data-latex-placement="h!">
+<img src="img/g3_post_practice_goal_reviseup.png" />
+<figcaption>Figure C10: Goal revision screen (Revise up treatment)</figcaption>
+</figure>
+<figure id="fig:screenshot-revise-down" data-latex-placement="h!">
+<img src="img/g4_post_practice_goal_revisedown.png" />
+<figcaption>Figure C11: Goal revision screen (Revise down treatment)</figcaption>
+</figure>
+<h3 id="c.4-expectations-elicitation">C.4  Expectations Elicitation</h3>
+<figure id="fig:screenshot-pct-chance-meet-goal" data-latex-placement="h!">
+<img src="img/h_expect_goal.png" />
+<figcaption>Figure C12: Expectations Q1 (Goal treatments only)</figcaption>
+</figure>
+<figure id="fig:screenshot-exp-elicitation-goal" data-latex-placement="h!">
+<img src="img/i_expect_dist_goal.png" />
+<figcaption>Figure C13: Expectations Q2 (Goal treatments only)</figcaption>
+</figure>
+<figure id="fig:screenshot-exp-elicitation-nogoal" data-latex-placement="h!">
+<img src="img/i_expect_dist_nogoal.png" />
+<figcaption>Figure C14: Expectations Q2 (No goal treatment)</figcaption>
+</figure>
+<h3 id="sec:screenshots-main-task">C.5  Main Task</h3>
+<figure data-latex-placement="h!">
+<img src="img/j_pre_main_task.png" />
+<figcaption>Pre-main task screen</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/k_counting_ones.png" />
+<figcaption>Main task: counting ones</figcaption>
+</figure>
+<figure id="fig:screenshots-choice-menu-goal" data-latex-placement="h!">
+<img src="img/l_choice_menu.png" />
+<figcaption>Figure C17: Main task: choice menu (goal treatments)</figcaption>
+</figure>
+<figure id="fig:screenshots-choice-menu-nogoal" data-latex-placement="h!">
+<img src="img/l_choice_menu_nogoal.png" />
+<figcaption>Figure C18: Main task: choice menu (no goal treatments)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/m_2048.png" />
+<figcaption>Main task: 2048</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/n_racing.png" />
+<figcaption>Main task: Racing</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/o_flappy_bird.png" />
+<figcaption>Main task: Flappy Bird</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/p_snake.png" />
+<figcaption>Main task: Snake</figcaption>
+</figure>
+<h3 id="c.6-after-task-survey">C.6  After Task Survey</h3>
+<figure data-latex-placement="h!">
+<img src="img/r12_care_goal_goal.png" />
+<figcaption>How much did you care about achieving your goal? (Only shown if goal set, <em>Goal</em> treatments only)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r13_no_care_goal_goal.png" />
+<figcaption>Why didn’t you care about your goal? (Only shown if previous response was “did not care at all”)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r24_reaching_goal_nogoal.png" />
+<figcaption>Did you reach your goal? (Only shown if goal was set)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r11_set_no_goal_goal.png" />
+<figcaption>Why did you not set a goal? (Only shown if no goal set)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r21_setgoal_nogoal.png" />
+<figcaption>Did you have a goal? (for <em>No Goal</em> treatment only) </figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r22_setgoal_nogoal.png" />
+<figcaption>What was your goal? (Only shown if goal was set, &amp; <em>No Goal</em>)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r23_care_goal_nogoal.png" />
+<figcaption>How much did you care about your goal? (Only shown if goal was set, &amp; <em>No Goal</em>)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r13_no_care_goal_goal.png" />
+<figcaption>Why didn’t you care about your goal? (Only shown if previous response was “did not care at all”, &amp; <em>No Goal</em>)</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/r24_reaching_goal_nogoal.png" />
+<figcaption>Did you reach your goal? (Only shown if goal was set, &amp; <em>No Goal</em>)</figcaption>
+</figure>
+<h3 id="c.7-perceptions-of-the-task-recommendations">C.7  Perceptions of the Task &amp; Recommendations</h3>
+<figure data-latex-placement="h!">
+<img src="img/s1_recommend_friend.png" />
+<figcaption>Recommend to friend</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/s2_recommend_employee.png" />
+<figcaption>Goal-setting for employees</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/s3_recommend_employee.png" />
+<figcaption>What goal for employees?</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/t_gender.png" />
+<figcaption>Gender</figcaption>
+</figure>
+<figure data-latex-placement="h!">
+<img src="img/u_prolific.png" />
+<figcaption>Prolific ID</figcaption>
+</figure>
+<h2 class="unnumbered" id="bibliography">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abeler2011reference" class="csl-entry" role="listitem">
+Abeler, Johannes, Armin Falk, Lorenz Goette, and David Huffman. 2011. <span>“Reference Points and Effort Provision.”</span> <em>Am. Econ. Rev.</em> 101 (2): 470–92.
+</div>
+<div id="ref-agarwal2022goal" class="csl-entry" role="listitem">
+Agarwal, Sumit, Ximeng Fang, Lorenz Goette, et al. 2022. <em>Goal-Setting and Behavioral Change: Evidence from a Field Experiment on Water Conservation</em>.
+</div>
+<div id="ref-Allen2017-yv" class="csl-entry" role="listitem">
+Allen, Eric J, Patricia M Dechow, Devin G Pope, and George Wu. 2017. <span>“Reference-Dependent Preferences: Evidence from Marathon Runners.”</span> <em>Management Science</em> 63 (6): 1657–72.
+</div>
+<div id="ref-Asim2025expectations" class="csl-entry" role="listitem">
+Asim, Minahil, Ronak Jain, and Vatsal Khandelwal. 2024. <em>Great Expectations? Leveraging Teachers to Improve Student Performance</em>. Working Paper.
+</div>
+<div id="ref-atkinson1958motives" class="csl-entry" role="listitem">
+Atkinson, John W. 1958. <em>Motives in Fantasy, Action, and Society: A Method of Assessment and Study.</em>
+</div>
+<div id="ref-bandura1977self" class="csl-entry" role="listitem">
+Bandura, Albert. 1977. <span>“Self-Efficacy: Toward a Unifying Theory of Behavioral Change.”</span> <em>Psychological Review</em> 84 (2): 191.
+</div>
+<div id="ref-Beshears2016-rz" class="csl-entry" role="listitem">
+Beshears, John, Katherine L Milkman, and Joshua Schwartzstein. 2016. <span>“Beyond Beta-Delta: The Emerging Economics of Personal Plans.”</span> <em>Am. Econ. Rev.</em> 106 (5): 430–34.
+</div>
+<div id="ref-brookins2017self" class="csl-entry" role="listitem">
+Brookins, Philip, Sebastian Goerg, and Sebastian Kube. 2017. <span>“Self-Chosen Goals, Incentives, and Effort.”</span> <em>Unpublished Manuscript</em>.
+</div>
+<div id="ref-charness2014dark" class="csl-entry" role="listitem">
+Charness, Gary, David Masclet, and Marie Claire Villeval. 2014. <span>“The Dark Side of Competition for Status.”</span> <em>Management Science</em> 60 (1): 38–55.
+</div>
+<div id="ref-clark2020using" class="csl-entry" role="listitem">
+Clark, Damon, David Gill, Victoria Prowse, and Mark Rush. 2020. <span>“Using Goals to Motivate College Students: Theory and Evidence from Field Experiments.”</span> <em>Review of Economics and Statistics</em> 102 (4): 648–63.
+</div>
+<div id="ref-Converse2024-st" class="csl-entry" role="listitem">
+Converse, Benjamin A, Annabelle R Roberts, Marie Hennecke, and Ayelet Fishbach. 2024. <span>“On the Experience of Goals: Differentiating Goal‐generic Value from Goal‐specific Value.”</span> <em>Soc. Personal. Psychol. Compass</em> 18 (9): e70006.
+</div>
+<div id="ref-corgnet2015goal" class="csl-entry" role="listitem">
+Corgnet, Brice, Joaquı́n Gómez-Miñambres, and Roberto Hernán-Gonzalez. 2015. <span>“Goal Setting and Monetary Incentives: When Large Stakes Are Not Enough.”</span> <em>Management Science</em> 61 (12): 2926–44.
+</div>
+<div id="ref-corgnet2015real" class="csl-entry" role="listitem">
+Corgnet, Brice, Roberto Hernán-González, and Eric Schniter. 2015. <span>“Why Real Leisure Really Matters: Incentive Effects on Real Effort in the Laboratory.”</span> <em>Experimental Economics</em> 18: 284–301.
+</div>
+<div id="ref-dai2018quitting" class="csl-entry" role="listitem">
+Dai, Hengchen, Berkeley J Dietvorst, Bradford Tuckfield, Katherine L Milkman, and Maurice E Schweitzer. 2018. <span>“Quitting When the Going Gets Tough: A Downside of High Performance Expectations.”</span> <em>Academy of Management Journal</em> 61 (5): 1667–91.
+</div>
+<div id="ref-doran1981smart" class="csl-entry" role="listitem">
+Doran, G. T. 1981. <span>“There’s a s.m.a.r.t. Way to Write Management’s Goals and Objectives.”</span> <em>Management Review</em> 70 (11): 35–36.
+</div>
+<div id="ref-dweck1986motivational" class="csl-entry" role="listitem">
+Dweck, Carol S. 1986. <span>“Motivational Processes Affecting Learning.”</span> <em>American Psychologist</em> 41 (10): 1040.
+</div>
+<div id="ref-elliott1988goals" class="csl-entry" role="listitem">
+Elliott, Elaine S, and Carol S Dweck. 1988. <span>“Goals: An Approach to Motivation and Achievement.”</span> <em>Journal of Personality and Social Psychology</em> 54 (1): 5.
+</div>
+<div id="ref-epton2017unique" class="csl-entry" role="listitem">
+Epton, Tracy, Sinead Currie, and Christopher J Armitage. 2017. <span>“Unique Effects of Setting Goals on Behavior Change: Systematic Review and Meta-Analysis.”</span> <em>Journal of Consulting and Clinical Psychology</em> 85 (12): 1182.
+</div>
+<div id="ref-Fishbach2004-sv" class="csl-entry" role="listitem">
+Fishbach, Ayelet, James Y Shah, and Arie W Kruglanski. 2004. <span>“Emotional Transfer in Goal Systems.”</span> <em>J. Exp. Soc. Psychol.</em> 40 (6): 723–38.
+</div>
+<div id="ref-gargano2024goal" class="csl-entry" role="listitem">
+Gargano, Antonio, and Alberto G Rossi. 2024. <span>“Goal Setting and Saving in the FinTech Era.”</span> <em>The Journal of Finance</em> 79 (3): 1931–76.
+</div>
+<div id="ref-garland1998too" class="csl-entry" role="listitem">
+Garland, Howard, and Donald E Conlon. 1998. <span>“Too Close to Quit: The Role of Project Completion in Maintaining Commitment 1.”</span> <em>Journal of Applied Social Psychology</em> 28 (22): 2025–48.
+</div>
+<div id="ref-gill2012structural" class="csl-entry" role="listitem">
+Gill, David, and Victoria Prowse. 2012. <span>“A Structural Analysis of Disappointment Aversion in a Real Effort Competition.”</span> <em>American Economic Review</em> 102 (1): 469–503.
+</div>
+<div id="ref-goerg2015goal" class="csl-entry" role="listitem">
+Goerg, Sebastian J. 2015. <span>“Goal Setting and Worker Motivation.”</span> <em>IZA World of Labor</em>.
+</div>
+<div id="ref-goerg2019effectiveness" class="csl-entry" role="listitem">
+Goerg, Sebastian J, Sebastian Kube, and Jonas Radbruch. 2019. <span>“The Effectiveness of Incentive Schemes in the Presence of Implicit Effort Costs.”</span> <em>Management Science</em> 65 (9): 4063–78.
+</div>
+<div id="ref-golman2024goals" class="csl-entry" role="listitem">
+Golman, Russell. 2024. <em>Goal Setting and Belief-Based Utility</em>. Working Paper.
+</div>
+<div id="ref-Goswami2017-ws" class="csl-entry" role="listitem">
+Goswami, Indranil, and Oleg Urminsky. 2017. <span>“The Dynamic Effect of Incentives on Postreward Task Engagement.”</span> <em>J. Exp. Psychol. Gen.</em> 146 (1): 1–19.
+</div>
+<div id="ref-hollenbeck1989investigation" class="csl-entry" role="listitem">
+Hollenbeck, John R, Howard J Klein, Anne M O’Leary, and Patrick M Wright. 1989. <span>“Investigation of the Construct Validity of a Self-Report Measure of Goal Commitment.”</span> <em>Journal of Applied Psychology</em> 74 (6): 951.
+</div>
+<div id="ref-horton2018wielding" class="csl-entry" role="listitem">
+Horton, John J, and Richard J Zeckhauser. 2018. <em>Wielding Peer Effects in Online Production: Evidence from a Series of Field Experiments</em>. Working Paper.
+</div>
+<div id="ref-hsiaw2013goal" class="csl-entry" role="listitem">
+Hsiaw, Alice. 2013. <span>“Goal-Setting and Self-Control.”</span> <em>Journal of Economic Theory</em> 148 (2): 601–26.
+</div>
+<div id="ref-klein1991further" class="csl-entry" role="listitem">
+Klein, Howard J. 1991. <span>“Further Evidence on the Relationship Between Goal Setting and Expectancy Theories.”</span> <em>Organizational Behavior and Human Decision Processes</em> 49 (2): 230–57.
+</div>
+<div id="ref-koch2011self" class="csl-entry" role="listitem">
+Koch, Alexander K, and Julia Nafziger. 2011. <span>“Self-Regulation Through Goal Setting.”</span> <em>Scandinavian Journal of Economics</em> 113 (1): 212–27.
+</div>
+<div id="ref-komarraju2013self" class="csl-entry" role="listitem">
+Komarraju, Meera, and Dustin Nadler. 2013. <span>“Self-Efficacy and Academic Achievement: Why Do Implicit Beliefs, Goals, and Effort Regulation Matter?”</span> <em>Learning and Individual Differences</em> 25: 67–72.
+</div>
+<div id="ref-Koszegi2006-op" class="csl-entry" role="listitem">
+Kőszegi, Botond, and Matthew Rabin. 2006. <span>“A Model of Reference-Dependent Preferences.”</span> <em>The Quarterly Journal of Economics</em> 121 (4): 1133–65.
+</div>
+<div id="ref-Koszegi2007-or" class="csl-entry" role="listitem">
+Kőszegi, Botond, and Matthew Rabin. 2007. <span>“Reference-Dependent Risk Attitudes.”</span> <em>Am. Econ. Rev.</em> 97 (4): 1047–73.
+</div>
+<div id="ref-Koszegi2009-rc" class="csl-entry" role="listitem">
+Kőszegi, Botond, and Matthew Rabin. 2009. <span>“Reference-Dependent Consumption Plans.”</span> <em>Am. Econ. Rev.</em> 99 (3): 909–36.
+</div>
+<div id="ref-Lewin1926-qd" class="csl-entry" role="listitem">
+Lewin, Kurt. 1926. <span>“Vorsatz, Wille Und Bed<span>ü</span>rfnis.”</span> <em>Psychological Research</em> 7 (1): 330–85.
+</div>
+<div id="ref-locke1990theory" class="csl-entry" role="listitem">
+Locke, Edwin A, and Gary P Latham. 1990. <em>A Theory of Goal Setting &amp; Task Performance.</em> Prentice-Hall, Inc.
+</div>
+<div id="ref-locke2002building" class="csl-entry" role="listitem">
+Locke, Edwin A, and Gary P Latham. 2002. <span>“Building a Practically Useful Theory of Goal Setting and Task Motivation: A 35-Year Odyssey.”</span> <em>American Psychologist</em> 57 (9): 705.
+</div>
+<div id="ref-Locke2013-tq" class="csl-entry" role="listitem">
+Locke, Edwin A, and Gary P Latham, eds. 2013. <em>New Developments in Goal Setting and Task Performance</em>. Routledge.
+</div>
+<div id="ref-locke1988determinants" class="csl-entry" role="listitem">
+Locke, Edwin A, Gary P Latham, and Miriam Erez. 1988. <span>“The Determinants of Goal Commitment.”</span> <em>Academy of Management Review</em> 13 (1): 23–39.
+</div>
+<div id="ref-markle2018goals" class="csl-entry" role="listitem">
+Markle, Alex, George Wu, Rebecca White, and Aaron Sackett. 2018. <span>“Goals as Reference Points in Marathon Running: A Novel Test of Reference Dependence.”</span> <em>Journal of Risk and Uncertainty</em> 56: 19–50.
+</div>
+<div id="ref-misra2019selling" class="csl-entry" role="listitem">
+Misra, Sanjog. 2019. <span>“Selling and Sales Management.”</span> In <em>Handbook of the Economics of Marketing</em>, vol. 1. Elsevier.
+</div>
+<div id="ref-Simonsohn2024-vl" class="csl-entry" role="listitem">
+Simonsohn, Uri, Andres Montealegre, and Ioannis Evangelidis. 2024. <span>“Stimulus Sampling Reimagined: Designing Experiments with Mix-and-Match, Analyzing Results with Stimulus Plots.”</span> <em>SSRN Electron. J.</em>
+</div>
+<div id="ref-suvorov2008goal" class="csl-entry" role="listitem">
+Suvorov, Anton, and Jeroen Van de Ven. 2008. <span>“Goal Setting as a Self-Regulation Mechanism.”</span> <em>Working Paper W0122 Center for Economic and Financial Research (CEFIR)</em>.
+</div>
+<div id="ref-tenney2015too" class="csl-entry" role="listitem">
+Tenney, Elizabeth R, Jennifer M Logg, and Don A Moore. 2015. <span>“(Too) Optimistic about Optimism: The Belief That Optimism Improves Performance.”</span> <em>Journal of Personality and Social Psychology</em> 108 (3): 377.
+</div>
+<div id="ref-vroom1964work" class="csl-entry" role="listitem">
+Vroom, Victor Harold. 1964. <em>Work and Motivation.</em>
+</div>
+<div id="ref-zhang2010counteracting" class="csl-entry" role="listitem">
+Zhang, Ying, and Ayelet Fishbach. 2010. <span>“Counteracting Obstacles with Optimistic Predictions.”</span> <em>Journal of Experimental Psychology: General</em> 139 (1): 16.
+</div>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>University of Chicago Booth School of Business; <a href="mailto:avner.strulov-shlain@chicagobooth.edu">avner.strulov-shlain@chicagobooth.edu</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>University of California, San Diego Rady School of Management; <a href="mailto:awellsjo@ucsd.edu">awellsjo@ucsd.edu</a>.<br />
+We thank the UCSD Academic Senate and the Willard Graham Research Fund at Chicago Booth for funding, and Sam Lindquist for excellent research assistance. We thank Jeroen van de Ven, Russell Golman, and seminar participants at BEDI, BDRM, UC San Diego, SITE, and ESA North America for excellent feedback. This research was approved by the Institutional Review Boards of the University of Chicago (IRB23-0166) and UCSD (806451).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Indeed, this idea is central to the popular management mnemonic for goal-setting “SMART” stating that goals should be, among other things, realistic or attainable <span class="citation" data-cites="doran1981smart">(<a href="#ref-doran1981smart" role="doc-biblioref">Doran 1981</a>)</span>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Goal-generic value is “derived from having, pursuing, or completing a goal in general. [Goal-generic] refers to the benefits derived from the subjective experience of having versus not having goals (e.g., purpose, enrichment), progressing versus no progressing on goals (e.g., locomotion, agency), and completing versus not completing goals (e.g., gaining closure, feeling accomplished), separate from the content of the activity or endstate" <span class="citation" data-cites="Converse2024-st">(<a href="#ref-Converse2024-st" role="doc-biblioref">Converse et al. 2024</a>)</span>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Design, outcomes, and analyses were pre-registered at the AEA RCT registry, <a href="https://doi.org/10.1257/rct.12287-1.0">AEARCTR-0012287</a>. The full experiment instructions and progress are shown in Appendix C.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>We are thankful to Oleg Urminsky for suggesting this design choice.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>We ran a series of pilots on Prolific with two key aims. First, we wanted to design and calibrate the incentives such that effort in our task would be sufficiently elastic. Second, we wanted to calibrate our treatment manipulations to sufficiently change expectations and goal-setting. For each pilot, we pre-specified objectives and ran only the minimum number of treatments to test those objectives. For example, we piloted the <em>No Goal</em> treatment only to measure whether participants in fact did not set goals and thus the vast majority of our pilot data was on our <em>Baseline</em> goal treatments.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The time spent on solving tables is linear in the number of ones, with an additional 0.56 seconds for a table with an additional “1”. On the other hand, larger tables are also harder to solve, with a 0.45pp lower chance of a correct solution for an additional “1”. The per-point payment is therefore compensates for time spent but not completely for difficulty.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>We asked participants to set goals for the number of tables solved (instead of ones found) as we thought the table was the natural unit of measurement for effort in our task. Because participants were paid only if the count of ones in the table is correct, there was no opportunity to partially complete a table.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>For half of participants in <em>No Goal</em>, we did not elicit beliefs to measure whether the elicitation itself affected performance.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>We exclude 355 observations associated with no prolific ID, from prolific IDs that had already started the survey, or did not consent to participate. Of the 4,909, 214 failed the attention check and 166 spent less than 10 seconds on the common practice table. Of our main sample (n<span class="math inline">\(=\)</span>4,529), 97% complete our survey. While there is no differential attrition across treatments before randomization, we do observe differential attrition after the treatment variation with about a 2pp difference across <em>Practice Difficulty</em> treatments and a 2pp difference across <em>Goal Elicitation</em> treatments (Column 5 in Appendix Table A1).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>While we do not know their beliefs and goals, we do include the attrited performance in our analyses, coded as 0.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Reassuringly, a <span class="math inline">\(\chi^2\)</span> test on equal monotonicity shares across the 12 treatment groups cannot reject balance, with a p-value of 0.452<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Three respondents reported unreasonably high goals of 420, 999, 1000001. To minimize the influence of these outliers, we cap these goals at 100, the next highest goal, throughout the paper (not pre-registered).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>See Appendix Table A2 for a detailed breakdown of how goals were set relative to the practice prediction across treatments.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Pre-registered specifications are Column (2) of Appendix Table A3, all columns in Appendix Table A4, the estimated performance effects across all treatments in Figure 9, and the graphical bunching analysis in Appendix Figure A1.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>We note that participants did not take the practice predictions exactly at face value and (at least partially) adjusted for whether they saw an easy or hard draw of tables. In <em>Baseline</em>, the spread in practice predictions from <em>Easy</em> to <em>Hard</em> was about 19 tables, but the spread in goals and expectations was about about 14.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Both the <em>Hard</em> vs. <em>Medium</em> and <em>Attainable</em> vs. <em>Baseline</em> lowered the goals by the same amount, yet the median expectation changed by about half as much.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Appendix Figure A2 summarizes the expected distribution of performance.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>We exclude those who set a goal of 0 to get more conservative estimates. If we include them we get excess masses of 6.4% and 5.4% of hitting vs. missing and surpassing, respectively.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>The results are robust to the window of tables solved compared to the goal. Varying between comparison to 1-5 more/less than the goal the estimates change between 4.5%-5.3% for hitting vs. missing, and between 3.9%-4.4% for hitting vs. surpassing.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>These excess masses vary between 2.7pp-8.4pp for each of the 9 treatment arms. In almost all treatments, the excess mass is roughly symmetric (&lt;1.5pp difference). The one exception is the <em>Medium</em> practice, <em>Baseline</em> goal treatment where there is 6.1pp excess mass relative to just missing the goal and only 2.9pp to just surpassing it.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>This is a form of Simpson’s paradox where the unconditional relationship is different from the conditional one. It shows that self-set goals contain a lot of information about performance and explain why we might ecologically observe a strong positive relationship between goals and performance. At the same time, we should be careful not to interpret those causally.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>Figure excludes participants who did not answer the questions. Results are similar including those who did not respond with the most pessimistic response (i.e., would not recommend, does not think a goal would help an employee, and did not care about the goal at all).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>In expectation-based reference-dependence models <span class="citation" data-cites="Koszegi2006-op Koszegi2007-or Koszegi2009-rc">(<a href="#ref-Koszegi2006-op" role="doc-biblioref">Kőszegi and Rabin 2006</a>, <a href="#ref-Koszegi2007-or" role="doc-biblioref">2007</a>, <a href="#ref-Koszegi2009-rc" role="doc-biblioref">2009</a>)</span>, people get regular consumption utility from an outcome, plus an integrated sensation of gain and loss compared to a reference distribution of potential outcomes. Relative to some expected outcomes, people sense a loss, relative to other outcomes, they sense a gain, all weighted by their beliefs. Higher expectations put higher weight on higher outcomes, thus pushing people to try harder to avoid losses. Higher expectations will increase performance overall. There is no standard way to add goals into the model on top of expectations. One way is to think of them as mass points in the reference distribution. If, in addition, the gain-loss component of utility is decreasing far from the goal (at the extreme, there is a gain from hitting the goal exactly, and no gain/loss otherwise), effects are local. People who are far from the goal do not change their behavior.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>We predict the goal for participants in the <em>No Goal</em> group, but also in the <em>Baseline</em> group to make the comparison apples to apples. Therefore, in the <em>Baseline</em> group, some participants’ predictions will incidentally coincide with their real goal, while others’ will be “shrunk” to the modal goal of similar participants.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>Specifically, 98% of the 144 participants in the <em>Attainable</em> group who solved a number of tables above their revised goal but below their original goal considered that achievement as meeting their goal. In contrast, only 4% of the 124 participants who met their original goal but solved less than their revised <em>Ambitious</em> goal said they reached their goal.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>Note that the revisers are an endogenous subsample. While we can compare the level of bunching between the goal types (original and final) for this sample, we cannot compare these levels to bunching in the full <em>Baseline</em> sample.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</article>
+<footer>Research archive of <a href="https://www.avnershlain.com/">Avner Strulov-Shlain</a>, University of Chicago Booth School of Business. <a href="../">All papers</a>.</footer>
+</body></html>
