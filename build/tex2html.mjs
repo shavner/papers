@@ -69,6 +69,13 @@ const nTabular = (tex.match(/\\begin\{tabular[x*]?\}/g) || []).length;
 
 // --- number captions from the .aux (pandoc does not number floats)
 let missing = new Set();
+// subfig's \subfloat[caption]{body} -> subfigure environment (pandoc drops \subfloat bodies)
+for (let from = 0, i; (i = tex.indexOf('\\subfloat', from)) >= 0;) {
+  let j = i + 9, cap = '';
+  if (tex[j] === '[') { let d = 0, k = j; for (; k < tex.length; k++) { if (tex[k] === '\\') { k++; continue; } if (tex[k] === '{') d++; else if (tex[k] === '}') d--; else if (tex[k] === ']' && d === 0) break; } cap = tex.slice(j + 1, k); j = k + 1; }
+  const c = tex[j] === '{' ? matchBrace(tex, j) : -1; if (c < 0) { from = i + 9; continue; }
+  tex = tex.slice(0, i) + '\\begin{subfigure}{\\linewidth}' + tex.slice(j + 1, c) + (cap ? '\\caption{' + cap + '}' : '') + '\\end{subfigure}' + tex.slice(c + 1);
+}
 const capNum = (blk, kind, moveToEnd) => {           // prefix the first \caption in blk with "Kind N: "
   const c = blk.indexOf('\\caption{'); if (c < 0) return blk;
   const open = c + 8, close = matchBrace(blk, open); if (close < 0) return blk;

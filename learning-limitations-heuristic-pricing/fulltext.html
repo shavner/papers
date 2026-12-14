@@ -714,7 +714,18 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <h3 id="b.4-pre-reform-99-share-vs.-post-reform-00-share">B.4  Pre-reform 99-share vs. post-reform 00-share</h3>
 <p>Figure A-4 shows the relationship between the pre-reform share of .99s and the share of .00s before, immediately after, and a year after the reform, with each dot a product in the ICC data. The early-post panel exhibits the positive correlation that Section 3.4 reconciles with the binary first-transition regression’s negative coefficient (see the predictor regressions in Appendix E). Panel (b) shows a <em>positive</em> correlation between a product’s pre-reform .99-share and its early .00-share, which may appear to contradict the negative coefficient in the first-transition regressions of Appendix E. Yet, the two condition on different sets and are compatible. Products that relied most on .99 had the most prices forced to move at the reform, so more of their prices ended up at .00 <em>in levels</em>, which is what panel (b) plots. The regressions instead condition on the at-risk set: among the prices that had to move, those same products were <em>less</em> likely to choose .00. The raw correlation reflects exposure to the reform; the regression coefficient reflects the conditional propensity.</p>
 <figure id="fig:99to" data-latex-placement="H">
-
+<figure id="fig:00pre">
+<img src="img/00pre.png" />
+<figcaption>Figure A-4a: Correlation between share of 99 pre and 00 pre (3-10/2013)<span id="fig:00pre" data-label="fig:00pre"></span></figcaption>
+</figure>
+<figure id="fig:00early">
+<img src="img/00early.png" />
+<figcaption>Figure A-4b: Correlation between share of 99 pre and 00 immediately after policy change (1-2/2014)<span id="fig:00early" data-label="fig:00early"></span></figcaption>
+</figure>
+<figure id="fig:00late">
+<img src="img/00late.png" />
+<figcaption>Figure A-4c: Correlation between share of 99 pre and 00 a year after policy change (1-2/2015)<span id="fig:00late" data-label="fig:00late"></span></figcaption>
+</figure>
 <figcaption>Figure A-4: Correlation between pre-shares of 99 and shares of 00 across periods.<span id="fig:99to" data-label="fig:99to"></span></figcaption>
 </figure>
 <h3 id="b.5-raw-data-robustness">B.5  Raw-data robustness</h3>
@@ -733,7 +744,14 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <p>One concern with the demand specification in Section 3 is that product-stores that eventually used .00 endings vs. .90 endings may have had differential demand trends in 2013. To test this, I run two coefficient-plot specifications on 2013-only data with a class-by-week interaction and product<span class="math inline">\(\times\)</span>store fixed effects, store-clustered standard errors. Under the “eventual ending” classification (.90_only vs. switcher), the weekly coefficients range over <span class="math inline">\([-0.10, +0.20]\)</span> and fluctuate around zero with no drift (Figure A-6a); because both cells are large, however, half of the weekly coefficients differ from the baseline week at the 10% level: scattered, precisely estimated level differences rather than a visible trend. Under the “first-transition” classification (first_00 vs. first_90, the classification used in the paths figure), 88% of weeks have <span class="math inline">\(p &gt; 0.10\)</span> and the coefficient range is <span class="math inline">\([-0.33, +0.34]\)</span>, with wider confidence intervals from the smaller first_00 cell (Figure A-6b).</p>
 <p>Formal tests agree with this reading. A linear differential trend (class <span class="math inline">\(\times\)</span> week index) is small and insignificant under both classifications: <span class="math inline">\(-0.0008\)</span> log points per week (SE <span class="math inline">\(0.0006\)</span>, <span class="math inline">\(p = 0.22\)</span>; about <span class="math inline">\(-0.04\)</span> over the year) for eventual ending, and <span class="math inline">\(+0.0007\)</span> (<span class="math inline">\(0.0027\)</span>, <span class="math inline">\(p = 0.80\)</span>) for first transition. A joint Wald test that all class-by-week interactions are zero is rejected in both (<span class="math inline">\(F = 4.9\)</span> and <span class="math inline">\(6.5\)</span>, <span class="math inline">\(p &lt; 0.001\)</span>): individual week-to-week level differences are precisely estimated, but they do not accumulate into a trend. The classes also differ in pre-period levels (eventual ending <span class="math inline">\(+0.11\)</span>, <span class="math inline">\(p &lt; 0.001\)</span>; first transition <span class="math inline">\(-0.36\)</span>, <span class="math inline">\(p = 0.009\)</span>), which the product<span class="math inline">\(\times\)</span>store fixed effects in every demand specification absorb. Neither classification shows a differential trend. The sharper answer to the underlying selection concern is in any case the instrumented estimates: the 90-vs-00 gap <em>widens</em> under the ending IVs (Table 1), the opposite of what adverse selection into .00 would produce.</p>
 <figure id="fig:pretrends" data-latex-placement="H">
-
+<figure id="fig:pretrends-eventual">
+<img src="img/pretrends_coefplot_90_vs_switcher.png" />
+<figcaption>Figure A-6a: By eventual post-reform ending (.90_only minus switcher)<span id="fig:pretrends-eventual" data-label="fig:pretrends-eventual"></span></figcaption>
+</figure>
+<figure id="fig:pretrends-first">
+<img src="img/pretrends_coefplot_first_00_vs_90.png" />
+<figcaption>Figure A-6b: By first non-.99 transition (first_00 minus first_90)<span id="fig:pretrends-first" data-label="fig:pretrends-first"></span></figcaption>
+</figure>
 <figcaption>Figure A-6: Pre-reform parallel-trends tests, two classifications<span id="fig:pretrends" data-label="fig:pretrends"></span></figcaption>
 </figure>
 <h2 id="e-predictors-of-first-transition-to-.00">E  Predictors of first transition to .00 <span id="app:predictors" data-label="app:predictors"></span></h2>
@@ -894,7 +912,22 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <h3 id="e.4-product-level-heatmaps-of-the-transition">E.4  Product-level heatmaps of the transition</h3>
 <p>To make the product-level organization of the transition concrete, a store-by-week heatmap of the price-ending state for a single product shows, at a glance, the chain-synchronized execution (stores of a chain flipping together), the product-specific choice of ending, and the one-way .00-to-.90 correction. Figure A-8 shows four contrasting products. Mineral water is the heaviest .00 adopter (119 adopting product-stores) and corrects to .90 over 2014–15; white sugar also adopts .00 heavily (90 product-stores) but mostly keeps it (32 correct), a never-recoverer case consistent with the selection evidence in Appendix J.3; cucumber has one of the highest pre-reform .99-reliance levels (0.94) and goes essentially straight to .90; and Coca-Cola, with almost no pre-reform .99-reliance (0.05), barely moves its endings at all. Heatmaps for all 21 ICC products—price levels, price endings, and within-product demeaned prices—are available in the replication package; the contrast between products that moved to .00 and products that went directly to .90 is visible product by product rather than chain by chain.</p>
 <figure id="fig:dg-heatmaps" data-latex-placement="H">
-
+<figure>
+<img src="img/24_dg_ending_mineral_water.png" />
+<figcaption>Mineral water (heavy .00 adoption, corrected)</figcaption>
+</figure>
+<figure>
+<img src="img/24_dg_ending_white_sugar.png" />
+<figcaption>White sugar (heavy .00 adoption, mostly kept)</figcaption>
+</figure>
+<figure>
+<img src="img/24_dg_ending_cucumber.png" />
+<figcaption>Cucumber (high .99-reliance, direct to .90)</figcaption>
+</figure>
+<figure>
+<img src="img/24_dg_ending_coke.png" />
+<figcaption>Coca-Cola (low .99-reliance, little movement)</figcaption>
+</figure>
 <figcaption>Figure A-8: Price-ending states by store and week, selected products<span id="fig:dg-heatmaps" data-label="fig:dg-heatmaps"></span></figcaption>
 </figure>
 <h2 id="f-chain-synchronization-of-switch-timing">F  Chain synchronization of switch timing <span id="app:sync" data-label="app:sync"></span></h2>
@@ -1177,7 +1210,14 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <p>Figure A-10 plots monthly mean residuals, split by ending class in panel (a) and pooled in panel (b). The pooled series shows that the model projects forward well: hold-out months average <span class="math inline">\(0.00\)</span>, and the 2014–15 months drift to <span class="math inline">\(-0.05\)</span> by 2015. The by-ending series shows the transition. In 2013, prices ending in .00–.09 are relatively rare (11% of observations), so the class mean is imprecise; demand at .00 was largely unknown, in the data and to the firms. In the first half of 2014 the .00–.09 mean drops to <span class="math inline">\(0.13\)</span> log points below prediction, and it is estimated precisely, exactly because of the mass transition to .00: for many product-stores the move was a bad idea (quantities came in below what their own 2013 history predicted), and the firms had not yet realized it. Relative to the .90–.99 class, the residual gap is <span class="math inline">\(+0.02\)</span> (SE <span class="math inline">\(0.02\)</span>) on the hold-out, <span class="math inline">\(+0.13\)</span> (<span class="math inline">\(0.02\)</span>) in 2014H1, <span class="math inline">\(-0.06\)</span> (<span class="math inline">\(0.02\)</span>) in 2014H2, and <span class="math inline">\(-0.08\)</span> (<span class="math inline">\(0.02\)</span>) in 2015. As the correction proceeds, the product-stores still at .00 become an increasingly selected set: the surviving .00s are the ones that were not underperforming. The standard errors widen again, and the later class means measure survivorship rather than the penalty.</p>
 <p>Two notes on inference and robustness. Standard errors cluster by store and treat the residuals as data. A store-block bootstrap of the full pipeline—redrawing stores with replacement, re-splitting 2013, retraining, and recomputing the class means, 200 replications—gives standard deviations of <span class="math inline">\(0.023\)</span> for the hold-out gap and <span class="math inline">\(0.021\)</span> for the 2014H1 gap, against analytic standard errors of <span class="math inline">\(0.021\)</span> and <span class="math inline">\(0.020\)</span>: the training-stage estimation error adds little, about 10% and 6% to the two standard errors. (The product-store fixed-effect noise is within store, so the clustering absorbs it; the delta-method contribution of the trained slope coefficients is <span class="math inline">\(0.002\)</span>–<span class="math inline">\(0.005\)</span>.) Across replications the hold-out gap averages <span class="math inline">\(+0.008\)</span>, close to the <span class="math inline">\(+0.02\)</span> point estimate; the 2014H1 bootstrap interval is <span class="math inline">\([+0.09, +0.17]\)</span>. The gap is also not an artifact of price dynamics: replacing the sale flag with same-price spell-length bins (<span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(4+\)</span> weeks) interacted with the direction of the spell’s price relative to the previous spell gives a 2014H1 gap of <span class="math inline">\(+0.10\)</span> (SE <span class="math inline">\(0.02\)</span>) with a hold-out benchmark of <span class="math inline">\(-0.01\)</span> (on the unfiltered panel, which the one-week bins require). The analogous substitution in an endings-IV specification on the cleaned sample, putting direction-by-length spell types in place of the spell-length-decile and sale-flag fixed effects, raises the gap from <span class="math inline">\(+0.06\)</span> (SE <span class="math inline">\(0.02\)</span>) to <span class="math inline">\(+0.09\)</span> (SE <span class="math inline">\(0.02\)</span>). This specification is not column 7 of Table 1, whose gap is larger.</p>
 <figure id="fig:oos-residuals" data-latex-placement="H">
-
+<figure id="fig:oos-byending">
+<img src="img/41h_oos_residuals_by_ending.png" />
+<figcaption>Figure A-10a: By price-ending class<span id="fig:oos-byending" data-label="fig:oos-byending"></span></figcaption>
+</figure>
+<figure id="fig:oos-pooled">
+<img src="img/41h_oos_avg_residual.png" />
+<figcaption>Figure A-10b: All endings pooled<span id="fig:oos-pooled" data-label="fig:oos-pooled"></span></figcaption>
+</figure>
 <figcaption>Figure A-10: 2013-trained out-of-sample monthly residuals<span id="fig:oos-residuals" data-label="fig:oos-residuals"></span></figcaption>
 </figure>
 <h2 id="k-heterogeneity-in-theta">K  Heterogeneity in <span class="math inline">\(\theta\)</span> <span id="app:theta-het" data-label="app:theta-het"></span></h2>
@@ -1312,7 +1352,14 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <h3 id="m.1-chain-heterogeneity-in-convergence-speed">M.1  Chain heterogeneity in convergence speed <span id="app:chain-het" data-label="app:chain-het"></span></h3>
 <p>Across the seven chains that converge and have at least three stores, regressing weeks-to-convergence on chain characteristics gives the following. Alone, <span class="math inline">\(\log(n_{\text{stores chain}})\)</span> has coefficient <span class="math inline">\(+21.8\)</span> (SE 5.3, exact <span class="math inline">\(p = 0.009\)</span>; restricted wild-bootstrap <span class="math inline">\(p = 0.008\)</span>). In the combined model with positioning and <span class="math inline">\(\log\)</span>(average price), the coefficient is <span class="math inline">\(+21.5\)</span> (SE 4.7, <span class="math inline">\(p = 0.019\)</span> at three residual degrees of freedom; wild-bootstrap <span class="math inline">\(p = 0.077\)</span>); the discount-vs-premium positioning dummy is not significant (<span class="math inline">\(p = 0.36\)</span>), nor is <span class="math inline">\(\log\)</span>(average price) (<span class="math inline">\(p = 0.88\)</span>). The pattern is suggestive: bigger chains take longer to converge. With seven chains, this should be read as suggestive rather than as a sharp identifying test.</p>
 <figure id="fig:spatial" data-latex-placement="H">
-
+<figure id="fig:spatial-all">
+<img src="img/Spatial_Post_5k.png" />
+<figcaption>Figure A-13a: Shares of 00 and 90 for stores above and below median of spatial competition<span id="fig:spatial-all" data-label="fig:spatial-all"></span></figcaption>
+</figure>
+<figure id="fig:spatial-sd">
+<img src="img/Spatial_Post_5k_Shufersal.png" />
+<figcaption>Figure A-13b: Shares of 00 and 90 for “Shufersal Deal” stores above and below median of spatial competition<span id="fig:spatial-sd" data-label="fig:spatial-sd"></span></figcaption>
+</figure>
 <figcaption>Figure A-13: Spatial competition and shares of price ending<span id="fig:spatial" data-label="fig:spatial"></span></figcaption>
 </figure>
 <h3 id="m.2-pre-reform-price-change-frequency-and-learning-speed">M.2  Pre-reform price-change frequency and learning speed</h3>
@@ -1329,7 +1376,14 @@ D\left(p;\theta\right)=A\hat{p}^{\epsilon}=A\left(\left(1-\theta\right)p+\theta\
 <h3 id="n.3-whittaker-smoother-on-the-xi-ksi-d-msm-time-series">N.3  Whittaker smoother on the (xi, ksi, d) MSM time series</h3>
 <p>A post-hoc first-difference-penalized smoother (Whittaker, <span class="math inline">\(\lambda = 5\)</span>) on the monthly median MSM parameter series absorbs roughly 75% of the June-minus-April 2013 ksi spike (<span class="math inline">\(+0.173 \to +0.043\)</span>) under a uniform penalty, and a comparable share under a looser-post-2013-11 penalty. The smoothed parameter series, when fed back through the counterfactual pipeline, produces a forgone-profit time series with essentially the same pre- and post-reform pattern as the raw-median input. The constrained vs. unconstrained benchmark comparison (Figure A-15a, at <span class="math inline">\(\varepsilon = -2.0\)</span> calibration, shown alongside Figure A-15b) places the cost of the dime-precision constraint alone at about <span class="math inline">\(0.25\)</span> percentage points throughout the post-reform period.</p>
 <figure id="fig:smoothing-pair" data-latex-placement="H">
-
+<figure id="fig:cft-unconstrained">
+<img src="img/cft_ruleofthumb_with_unconstrained.png" />
+<figcaption>Figure A-15a: Constrained vs. unconstrained forgone profits<span id="fig:cft-unconstrained" data-label="fig:cft-unconstrained"></span></figcaption>
+</figure>
+<figure id="fig:msm-smoother">
+<img src="img/12_msm_smoother.png" />
+<figcaption>Figure A-15b: Raw vs Whittaker-smoothed MSM parameter series<span id="fig:msm-smoother" data-label="fig:msm-smoother"></span></figcaption>
+</figure>
 <figcaption>Figure A-15: Counterfactual smoothing variants<span id="fig:smoothing-pair" data-label="fig:smoothing-pair"></span></figcaption>
 </figure>
 <figure id="fig:cft-smoothed" data-latex-placement="H">
