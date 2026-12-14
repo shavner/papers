@@ -956,34 +956,34 @@ footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{
 <p><em>Note:</em> The table provides a validation of policy assignment based on causal regression forests predictions of auto-renewal treatment effects. Each row signifies a different outcome to optimize, each column is a different counterfactual subsample of the data, and each number (parentheses) is the actual estimated treatment effect of auto-renewal on that outcome for that subsample (standard error). Each cell is thus an estimate of the effect of AR from a separate regression. For example, the effect of auto-renewal on subscriptions during month 0 (the promo period) is -0.00122. If we estimate the effect on the subsample of readers that are predicted to have a positive treatment effect, and thus counterfactually assigned to AR, their CATE is indeed positive at 0.0458 (0.0023). That all effects are positive in the column “Assigned to AR” and negative in “Assigned to AC” is a validation of the HTE estimates.</p>
 <figure id="fig:trackingidsperweek">
 <div class="center">
-<img src="img/figure_A1.png" />
+<img src="img/figure_A1.png" alt="Figure A.1: Number of Readers in Each Treatment Arm by Week" />
 </div>
 <p><em>Notes: The figure shows the number of readers exposed to each experimental contract by week. The difference in shading represents the different phases of the experiment.</em></p>
 <figcaption>Figure A.1: Number of Readers in Each Treatment Arm by Week</figcaption>
 </figure>
 <figure id="fig:trackingids_per_sub">
 <div class="center">
-<p><img src="img/figure_A2.png" alt="image" /> <em>Notes: The figure shows the cumulative distribution of the unique number of cookies for each subscriber.</em></p>
+<p><img src="img/figure_A2.png" alt="Figure A.2: Distribution of Unique Number of Cookies (&quot;Readers&quot;) Per Subscriber" /> <em>Notes: The figure shows the cumulative distribution of the unique number of cookies for each subscriber.</em></p>
 </div>
 <figcaption>Figure A.2: Distribution of Unique Number of Cookies ("Readers") Per Subscriber</figcaption>
 </figure>
 <figure id="fig:contracts">
-<p><img src="img/figure_A3.png" alt="image" /> <em>Notes: The figure shows shares of contracts taken, characterized by their maximal duration (horizontal axis) and revenue (color). For example, almost half of all contracts are daily passes that cost €<span>1.99</span>. The dark rectangles highlight the experimental contracts—the auto-cancellation contracts are either two weeks or a month (four weeks), and are either free or less than €<span>2</span>; the auto-renewal contracts are indefinite with a revenue above €<span>10</span>.</em></p>
+<p><img src="img/figure_A3.png" alt="Figure A.3: Types of Contracts Taken by Experiment Participants" /> <em>Notes: The figure shows shares of contracts taken, characterized by their maximal duration (horizontal axis) and revenue (color). For example, almost half of all contracts are daily passes that cost €<span>1.99</span>. The dark rectangles highlight the experimental contracts—the auto-cancellation contracts are either two weeks or a month (four weeks), and are either free or less than €<span>2</span>; the auto-renewal contracts are indefinite with a revenue above €<span>10</span>.</em></p>
 <figcaption>Figure A.3: Types of Contracts Taken by Experiment Participants</figcaption>
 </figure>
 <figure id="fig:ITT_AR_REV">
-<p><img src="img/figure_A4.png" alt="image" /> <em>Notes: The figure plots the estimated average intent-to-treat effect of serving an auto-renewal relative to an auto-cancel contract on the newspaper’s cumulative revenue.Specifically, we plot the estimated coefficient <span class="math inline">\(\beta_1\)</span> from equation (2) for every month with cumulative revenue as the dependent variable. Month 0, shaded in gray, is the promo period (two weeks). The left-most points at month -1 are before readers hit the paywall. Month 1 is the first month after the promo ends, and so forth. The last point, “after-promo”, aggregates across all after the promo time periods. Percentages next to the effect size compare the effect to the mean level of the omitted group.The error bars show 95% confidence intervals. Standard errors are clustered at the individual reader level.</em></p>
+<p><img src="img/figure_A4.png" alt="Figure A.4: Cumulative Revenue when Auto-renewal Contracts are Served Relative to Auto-cancel Contracts" /> <em>Notes: The figure plots the estimated average intent-to-treat effect of serving an auto-renewal relative to an auto-cancel contract on the newspaper’s cumulative revenue.Specifically, we plot the estimated coefficient <span class="math inline">\(\beta_1\)</span> from equation (2) for every month with cumulative revenue as the dependent variable. Month 0, shaded in gray, is the promo period (two weeks). The left-most points at month -1 are before readers hit the paywall. Month 1 is the first month after the promo ends, and so forth. The last point, “after-promo”, aggregates across all after the promo time periods. Percentages next to the effect size compare the effect to the mean level of the omitted group.The error bars show 95% confidence intervals. Standard errors are clustered at the individual reader level.</em></p>
 <figcaption>Figure A.4: Cumulative Revenue when Auto-renewal Contracts are Served Relative to Auto-cancel Contracts</figcaption>
 </figure>
 <figure id="fig:ITT_AR_levels-extensive">
 <div class="center">
 <p><span id="fig:ITT_AR_levels" data-label="fig:ITT_AR_levels"></span></p>
 <figure id="fig:ITT_AR_levels-rates">
-<img src="img/AR-sub_rate-levels-effects-with-promo-takers.png" />
+<img src="img/AR-sub_rate-levels-effects-with-promo-takers.png" alt="Figure A.5a: Subscription Rate (Proportion of Days a Reader Subscribed)" />
 <figcaption>Figure A.5a: Subscription Rate (Proportion of Days a Reader Subscribed)</figcaption>
 </figure>
 <figure id="fig:ITT_AR_levels-extensive">
-<img src="img/AR-sub_any-levels-effects-with-promo-takers.png" />
+<img src="img/AR-sub_any-levels-effects-with-promo-takers.png" alt="Figure A.5b: Extensive Margin (Whether the Reader Subscribed At All)" />
 <figcaption>Figure A.5b: Extensive Margin (Whether the Reader Subscribed At All)</figcaption>
 </figure>
 </div>
@@ -991,55 +991,55 @@ footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{
 <figcaption>Figure A.5: Subscription Levels when Auto-Renewal Contracts are Served Relative to Auto-Cancel Contracts</figcaption>
 </figure>
 <figure id="fig:excess">
-<img src="img/excess-AR-subscribers.png" />
+<img src="img/excess-AR-subscribers.png" alt="Figure A.6: Excess subscribers in AR vs AC" />
 <p><em>Notes: The figure shows lower bounds on excess subscribers in auto-renew after the promo. Excess subscribers are those who are subscribed but wish they hadn’t.</em></p>
 <figcaption>Figure A.6: Excess subscribers in AR vs AC</figcaption>
 </figure>
 <figure id="fig:typediff-dist">
 <div class="center">
-<img src="img/figure_6.png" />
+<img src="img/figure_6.png" alt="Figure A.7: Distributions of Reader Types for Subscribers in the Auto-Renewal and Auto-Cancel Group by Period" />
 </div>
 <p><em>Notes: We use group G readers’ pre and post-experimental usage data to predict post out-of-sample newspaper usage for the main sample. We use predicted usage as a proxy for reader type. The figure shows the distributions of predicted reader types for subscribers in the auto-renewal group and auto-cancellation group. Each panel contains a different sample of subscribers - the top-left panel shows balance of value across all readers in the experiment; the top-right panel shows only subscribers during the promo-period; the bottom-left panel shows subscribers during the first month after the promotional period ends; and the bottom-right panel shows those subscribed 1.5 years after the promo ends.</em></p>
 <figcaption>Figure A.7: Distributions of Reader Types for Subscribers in the Auto-Renewal and Auto-Cancel Group by Period</figcaption>
 </figure>
 <figure id="fig:typediff-price">
 <div class="center">
-<img src="img/figure_A15_by_price.png" />
+<img src="img/figure_A15_by_price.png" alt="Figure A.8: Difference in Reader Types Between Subscribers in the 1 Euro vs Free Promo Groups" />
 </div>
 <p><em>Notes: We use group G and I readers’ pre and post-experimental usage data to predict post out-of-sample newspaper usage for the main sample. We use predicted usage as a proxy for reader type. The figure shows the difference in average reader type between subscribers in the 1 Euro promo-price groups and the free promo-price groups by period. Error bars represent 95% confidence intervals. Standard errors are clustered at the individual level.</em></p>
 <figcaption>Figure A.8: Difference in Reader Types Between Subscribers in the 1 Euro vs Free Promo Groups</figcaption>
 </figure>
 <figure id="fig:typediff-duration">
 <div class="center">
-<img src="img/figure_A16_by_duration.png" />
+<img src="img/figure_A16_by_duration.png" alt="Figure A.9: Difference in Reader Types Between Subscribers in the 4-Week vs 2-Week Promo Duration Groups" />
 </div>
 <p><em>Notes: We use group G and I readers’ pre and post-experimental usage data to predict post out-of-sample newspaper usage for the main sample. We use predicted usage as a proxy for reader type. The figure shows the difference in average reader type between subscribers in the 4-week promo-duration groups and the 2-week promo-duration groups by period. Error bars represent 95% confidence intervals. Standard errors are clustered at the individual level.</em></p>
 <figcaption>Figure A.9: Difference in Reader Types Between Subscribers in the 4-Week vs 2-Week Promo Duration Groups</figcaption>
 </figure>
 <figure id="fig:params-sample-rob" data-latex-placement="h">
 <div class="center">
-<img src="img/Estimates_distributions_.png" />
+<img src="img/Estimates_distributions_.png" alt="Figure A.10: Estimated Parameters For Different Samples" />
 </div>
 <p><em>Notes: The figure shows the sensitivity of the main parameters of interest estimated on four different samples, together with 95% confidence intervals.</em></p>
 <figcaption>Figure A.10: Estimated Parameters For Different Samples</figcaption>
 </figure>
 <figure id="fig:2phis" data-latex-placement="h">
 <div class="center">
-<img src="img/bs_results_2phis_histogram.png" />
+<img src="img/bs_results_2phis_histogram.png" alt="Figure A.11: Estimated Inaction Parameter for Sophisticates and naifs" />
 </div>
 <p><em>Notes: The figure shows histograms of bootstrapped estimates of the inaction parameter estimated flexibly by type of inert consumer: <span class="math inline">\(\phi^{Naive},\space \phi^{Soph}\)</span>.</em></p>
 <figcaption>Figure A.11: Estimated Inaction Parameter for Sophisticates and naifs</figcaption>
 </figure>
 <figure id="fig:type-dist-unconditional" data-latex-placement="h">
 <div class="center">
-<img src="img/type_share_by_period_unconditional.png" />
+<img src="img/type_share_by_period_unconditional.png" alt="Figure A.12: Estimated Type Shares for Subscribers, Unconditional" />
 </div>
 <p><em>Notes: The figure shows the predicted shares of different types subscribed at different periods, out of the total population of consumers. Shares are computed from the point estimates for the sample of promo-period takers not subscribed before the promo (column 4 of Table A.4).</em></p>
 <figcaption>Figure A.12: Estimated Type Shares for Subscribers, Unconditional</figcaption>
 </figure>
 <figure id="fig:naive_targ_sensitivity">
 <div class="center">
-<img src="img/sensitivity_naives.png" />
+<img src="img/sensitivity_naives.png" alt="Figure A.13: Sensitivity of auto-renewal assignment to naivete definition" />
 </div>
 <p><em>Notes: The figure shows the share of naifs counterfactually assigned to auto-renewal (black dots and line) and the share of readers classified as naifs (dashed), as a function of predicted auto-renew HTE size on promo period subscription that is considered a 0 effect. The vertical line represents the size chosen for the main estimation (1.35SD), giving 3.86% of readers classified as naifs (the structural estimate in Table 3 is 3.14%)</em></p>
 <figcaption>Figure A.13: Sensitivity of auto-renewal assignment to naivete definition</figcaption>
@@ -1067,7 +1067,7 @@ footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{
 <p>Figure A.14 shows the empirical and simulated moments in light circles and dark triangles, respectively. The model is able to fit most of the data patterns with a response to the promotional price and duration, and with the differences in gradual decline of subscriptions in the AR treatments and a sharp drop in the AC treatments.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <figure id="fig:emp-sim-moments" data-latex-placement="h">
 <div class="center">
-<img src="img/subscription_rate_estimation.png" />
+<img src="img/subscription_rate_estimation.png" alt="Figure A.14: Empirical and simulated moments" />
 </div>
 <p><em>Notes: The figure shows the empirical moments used for estimation (main sample) in light circles, and the simulated moments from the estimated model in dark triangles. The simulated moments use the point estimates for the sample of promo-period takers not subscribed before the promo (column 4 of Table A.4).</em></p>
 <figcaption>Figure A.14: Empirical and simulated moments</figcaption>
@@ -1085,7 +1085,7 @@ footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{
 <p>Notice that the figure describes the shares among all subscribers, including those who are willing to pay the full price. Had we plotted the type shares of excess subscribers only, those whose willingness to pay is lower than the price, it would have shown almost entirely naive inerts, as implied by Appendix Figure A.12.</p>
 <figure id="fig:type-dist-conditional" data-latex-placement="h">
 <div class="center">
-<img src="img/type_share_by_period_conditional.png" />
+<img src="img/type_share_by_period_conditional.png" alt="Figure A.15: Estimated Type Shares Conditional on Being Subscribed" />
 </div>
 <p><em>Notes: The figure shows the predicted shares of different types at different periods, conditional on being subscribed. Shares are computed from the point estimates for the sample of promo-period takers not subscribed before the promo (column 4 of Table A.4).</em></p>
 <figcaption>Figure A.15: Estimated Type Shares Conditional on Being Subscribed</figcaption>
@@ -1102,7 +1102,7 @@ footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}mjx-container{
 <p>We validate our measure of consumers’ valuations by predicting other variables that we expect to be correlated and consistent with our model. Namely, we predict that higher value readers will be more likely to subscribe and willing to pay more. Indeed, that is what we find as shown in Figure A.16. The figure shows that those readers who are predicted, out of sample, to consume the newspaper more regardless of the contract terms, are more likely to sign up during the promo period, bring in more revenue, to subscribe at all, and subscribe for longer. Each point in the figure represents one percent of readers.</p>
 <figure id="fig:usage-pred-validation" data-latex-placement="h">
 <div class="center">
-<img src="img/figure_8.png" />
+<img src="img/figure_8.png" alt="Figure A.16: Validation of Predicted Usage as Predicting Subscriptions" />
 </div>
 <p><em>Notes: The figure shows the correlation between subscription behavior and the out-of-sample predicted usage. Each dot represents one percent of readers aggregated by their predicted behavior.</em></p>
 <figcaption>Figure A.16: Validation of Predicted Usage as Predicting Subscriptions</figcaption>
@@ -1369,7 +1369,7 @@ b\psi
 <p>We then estimate parameters that minimize the squared distance between simulated and empirical monthly subscription rates, as in Section 8.2. Figure A.17 shows the empirical and simulated moments in light circles and dark triangles, respectively. The three types costs model is able to fit some data patterns with a response to the promotional price and duration, but struggles to generate the gradual decline of subscriptions in the AR treatments.</p>
 <figure id="fig:emp-sim-moments-costs" data-latex-placement="h">
 <div class="center">
-<img src="img/subscription_rate_estimation_costs.png" />
+<img src="img/subscription_rate_estimation_costs.png" alt="Figure A.17: Empirical and simulated moments - stochastic costs model" />
 </div>
 <p><em>Notes: The figure shows the empirical moments used for estimation in light circles, and the simulated moments from the estimated costs model in dark triangles.</em></p>
 <figcaption>Figure A.17: Empirical and simulated moments - stochastic costs model</figcaption>
@@ -1466,7 +1466,7 @@ b\psi
 <p>The qualitative and quantitative fit of the stochastic costs models is worse than a model with inaction, as shown in Figure A.18. The figure shows the distribution of the sum of squared errors between the simulated and empirical moments of the different models. The distribution comes from the bootstrap procedure as every bootstrapped sample has its own best fit. The fit of the main model (in solid line) is to the left of the stochastic costs models (in dashed lines), and of those the three types model fits the best.</p>
 <figure id="fig:fit-comparison" data-latex-placement="h">
 <div class="center">
-<img src="img/obj_func_values.png" />
+<img src="img/obj_func_values.png" alt="Figure A.18: Comparison of models fit" />
 </div>
 <p><em>Notes: The figure shows the distribution of sum of squared errors between simulated moments under different models and the empirical moments.</em></p>
 <figcaption>Figure A.18: Comparison of models fit</figcaption>

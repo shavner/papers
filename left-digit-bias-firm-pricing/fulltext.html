@@ -211,11 +211,11 @@ P+\frac{(1-\theta)P+\theta \left(P_{1} + \Delta \right)}{\epsilon\left(1-\theta\
 <div class="center">
 <p><span id="fig:fig2-main-illustration-of-demand-residuals" data-label="fig:fig2-main-illustration-of-demand-residuals"></span></p>
 <figure>
-<img src="img/Fig1a.png" />
+<img src="img/Fig1a.png" alt="Illustration: Demand with left-digit bias" />
 <figcaption>Illustration: Demand with left-digit bias</figcaption>
 </figure>
 <figure>
-<img src="img/Fig1b.png" />
+<img src="img/Fig1b.png" alt="Illustration: Residualized demand from log-log regression with left-digit-biased demand" />
 <figcaption>Illustration: Residualized demand from log-log regression with left-digit-biased demand</figcaption>
 </figure>
 </div>
@@ -224,50 +224,50 @@ P+\frac{(1-\theta)P+\theta \left(P_{1} + \Delta \right)}{\epsilon\left(1-\theta\
 </figure>
 <figure id="fig:fig1-main-demand-37-products">
 <div class="center">
-<img src="img/fig2_Non-parametric-demand-module-1463---37-products.png" />
+<img src="img/fig2_Non-parametric-demand-module-1463---37-products.png" alt="Figure 2: Demand curve of 37 products, exhibiting drops at dollar digits" />
 </div>
 <p><span>The figure shows a non-parametric demand curve. Data are for 37 unique products with similar elasticities (between -1.35 and -1.65) from the module “ground and whole bean coffee.” Each dot is the estimand from regressing log-quantity sold on a 10-cent dummy (e.g., $4.90–$4.99), controlling for prices of competing products, and fixed-effects which are the interactions between upc-chain and store, month-of-year, week-of-month, last digit, and promotional flags. Standard errors are clustered at the store level, and opaqueness in the figure is inverse to standard errors.</span></p>
 <figcaption>Figure 2: Demand curve of 37 products, exhibiting drops at dollar digits<span id="fig:fig1-main-demand-37-products" data-label="fig:fig1-main-demand-37-products"></span></figcaption>
 </figure>
 <figure id="fig:fig3-main-demand-residulas-ols">
 <div class="center">
-<img src="img/residuals-ols.png" />
+<img src="img/residuals-ols.png" alt="Figure 3: Sawtooth patterns of residualized demand by price" />
 </div>
 <p><span>The figure plots demeaned log-demand by price, residualizing upc-chain level price elasticity, seasonality, cross elasticities, store fixed effects, and promotion effects. Each of the dollar digits is represented by a different color. The size of each circle represents the number of observations. Within-dollar linear fits, weighted by number of observations, are added as solid lines. Plotted fixed effects estimated at 10-cent bins (e.g., $3.90–$3.99).</span></p>
 <figcaption>Figure 3: Sawtooth patterns of residualized demand by price<span id="fig:fig3-main-demand-residulas-ols" data-label="fig:fig3-main-demand-residulas-ols"></span></figcaption>
 </figure>
 <figure id="fig:fig4-main-thetas-histograms">
-<img src="img/fig4_theta-semi-estimates.png" />
+<img src="img/fig4_theta-semi-estimates.png" alt="Figure 4: Histogram of product-level left-digit bias estimates from drops in demand at the dollar-digit" />
 <p><span>The figure shows histograms of left-digit bias shrunk estimates from regressing log(quantity) on the perceived price and controls (details in Section 3.4). The light-grey background highlights thetas (LDB) of 0 to 1. Inside textbox displays the level at which left-digit bias is aggregated—chain, module, module-by-chain, and product.</span></p>
 <figcaption>Figure 4: Histogram of product-level left-digit bias estimates from drops in demand at the dollar-digit<span id="fig:fig4-main-thetas-histograms" data-label="fig:fig4-main-thetas-histograms"></span></figcaption>
 </figure>
 <figure id="fig:fig5-main-Illustration-of-price-schedule">
 <div class="center">
-<img src="img/figure5_both-panels.png" />
+<img src="img/figure5_both-panels.png" alt="Figure 5: Illustration of the optimal price schedule" />
 </div>
 <p>Panel A: The thick lines in different colors illustrate optimal prices of a monopolist facing constant elasticity demand with left-digit biased consumers, displayed as function of cost. The thin gray line represents the no-bias counterfactual where <span class="math inline">\(p=c\frac{\epsilon}{\epsilon+1}\)</span>. The horizontal sections of the thick lines are the 99-ending prices, which are the optimal prices for regions of costs.</p>
 <p>The lowest cost that translates to a 99-ending price is when this cost is the interior solution at 99, and the highest cost is when there is profit indifference between 99 and the next-lowest price. The resulting ranges of missing prices are highlighted by vertical arrows. Panel B: Illustration of the resulting price distributions with uniform costs for different pricing procedures. From top to bottom: optimal pricing (matches panel A); with partial incorporation; with rule-of-thumb pricing.</p>
 <figcaption>Figure 5: Illustration of the optimal price schedule<span id="fig:fig5-main-Illustration-of-price-schedule" data-label="fig:fig5-main-Illustration-of-price-schedule"></span></figcaption>
 </figure>
 <figure id="fig:fig6-main-price-endings-histogram">
-<img src="img/fig6_histogram-clean-prices.png" />
+<img src="img/fig6_histogram-clean-prices.png" alt="Figure 6: Pricing response: Price-endings distributions" />
 <p><span>The figure shows the price-endings histogram of cleaned Nielsen data across 24 chains (77.4 million observations, see Table 1 for more details). Green bars represent on-sale prices, while purple bars represent regular prices. Main patterns are excess mass at 9- and 99-ending prices, and some missing prices at low price endings.</span></p>
 <figcaption>Figure 6: Pricing response: Price-endings distributions<span id="fig:fig6-main-price-endings-histogram" data-label="fig:fig6-main-price-endings-histogram"></span></figcaption>
 </figure>
 <figure id="fig:fig7-main-demand-vs-supply-estimates-thetas">
 <div class="center">
-<img src="img/fig7_demand_vs_supply_thetas.png" />
+<img src="img/fig7_demand_vs_supply_thetas.png" alt="Figure 7: Estimated supply-perceived LDB vs. estimated LDB" />
 </div>
 <p><span>The figure plots firms’ estimated perceived left-digit bias against the estimated left-digit bias from demand. The dotted line represents 45-degree line. The plot displays estimations using four different assumptions regarding the pricing procedure, each represented by a different shape and color. Each point is the estimated perceived left-digit bias for each chain by specification. Vertical lines span the 2.5% and 97.5% estimates from 300 cluster-bootstraps of the moments at the UPC-Chain level.</span></p>
 <figcaption>Figure 7: Estimated supply-perceived LDB vs. estimated LDB <span id="fig:fig7-main-demand-vs-supply-estimates-thetas" data-label="fig:fig7-main-demand-vs-supply-estimates-thetas"></span></figcaption>
 </figure>
 <figure id="fig:fig8-main-Ilustration-of-welfare">
 <figure>
-<img src="img/fig8_welfare_figures.png" />
+<img src="img/fig8_welfare_figures.png" alt="Equilibrium outcomes with \(\Delta=0\)" />
 <figcaption>Equilibrium outcomes with <span class="math inline">\(\Delta=0\)</span></figcaption>
 </figure>
 <figure>
-<img src="img/fig8_welfare_figures.png" />
+<img src="img/fig8_welfare_figures.png" alt="Equilibrium outcomes with \(\Delta=0.99\)" />
 <figcaption>Equilibrium outcomes with <span class="math inline">\(\Delta=0.99\)</span></figcaption>
 </figure>
 <p>The figures describe the optional equilibrium quantities and prices under different levels of left-digit-bias and firm perception of the bias. Point <span class="math inline">\(x\)</span> is the solution in the standard no-bias case, on the solid gray no-bias demand line. The no-bias demand line captures the true underlying valuation of the product. In contrast, the dotted lines show the demand under the perceived price <span class="math inline">\(\hat{p}=\left(1-\theta\right)p+\theta\left(\lfloor p\rfloor+\Delta\right)\)</span>. Panel A shows the biased demand when the focal price-ending is 0, and hence demand is higher everywhere; while panel B shows the biased demand when the focal price ending is 99. Points <span class="math inline">\(y\)</span> and <span class="math inline">\(y&#39;\)</span> describe the new possible equilibrium outcomes when there is left-digit bias <span class="math inline">\(\theta=\hat{\theta}&gt;0\)</span>. Point <span class="math inline">\(y\)</span> is the outcome when the optimal price is the lower 99-ending price, and point <span class="math inline">\(y&#39;\)</span> is the outcome for interior price updating. Finally, point <span class="math inline">\(z\)</span> is the outcome when there is bias <span class="math inline">\(\theta&gt;0\)</span>, but the firm prices as if there is no bias, <span class="math inline">\(\hat{\theta}=0\)</span>.</p>
@@ -1205,22 +1205,22 @@ CS &amp; =A\left(\frac{\epsilon}{\epsilon+1}\hat{p}_{*}^{\epsilon+1}-p_{*}\cdot\
 <p>Together, these mean that the effects on consumer surplus and deadweight loss are ambiguous in sign as they depend on the underlying distribution of costs and elasticities.</p>
 <figure id="fig:fig1-app-Residuals-robustness">
 <figure>
-<img src="img/residuals-iv.png" />
+<img src="img/residuals-iv.png" alt="Instrumental Variable" />
 <figcaption>Instrumental Variable</figcaption>
 </figure>
 <figure>
-<img src="img/residuals-semi.png" />
+<img src="img/residuals-semi.png" alt="Semi-elasticity" />
 <figcaption>Semi-elasticity</figcaption>
 </figure>
 <figcaption>Figure A-1: Demand structure robsutness: Residualized demand for other specifications <span id="fig:fig1-app-Residuals-robustness" data-label="fig:fig1-app-Residuals-robustness"></span></figcaption>
 </figure>
 <figure id="fig:fig1-app-Residuals-robustness">
 <figure>
-<img src="img/residuals-5th.png" />
+<img src="img/residuals-5th.png" alt="5th degree polynomial" />
 <figcaption>5th degree polynomial</figcaption>
 </figure>
 <figure>
-<img src="img/residuals-upcXchain.png" />
+<img src="img/residuals-upcXchain.png" alt="Semi-elasticity with price floor" />
 <figcaption>Semi-elasticity with price floor</figcaption>
 </figure>
 <p>Robustness: Alternative demand structures. Demeaned log-demand by price, residualizing upc-chain level price elasticity, seasonality, cross elasticities, store fixed effects, and promotion effects. Different dollar digits are designated by color. The size of each circle represents the number of observations. Within-dollar linear fits, weighted by number of observations, are added in solid lines. Plotted fixed effects estimated at 10-cent bins (e.g., $3.90-$3.99).</p>
@@ -1228,48 +1228,48 @@ CS &amp; =A\left(\frac{\epsilon}{\epsilon+1}\hat{p}_{*}^{\epsilon+1}-p_{*}\cdot\
 <figcaption>Figure A-1: Demand structure robsutness: Residualized demand for other specifications (conti.) <span id="fig:fig1-app-Residuals-robustness" data-label="fig:fig1-app-Residuals-robustness"></span></figcaption>
 </figure>
 <figure id="fig:fig2-app-drops-distributions">
-<img src="img/figA2_drops_distribution.png" />
+<img src="img/figA2_drops_distribution.png" alt="Figure A-2: Distribution of change in demand at dollar threshold" />
 <p><span>Distributions of the change in demand at dollar thresholds above and below median UPC-chain price. The baseline distribution of UPC-chain is aggregated at different levels as indicated by different colors and line types. An average change of -0.06 indicates an average 6 percent discrete drop in demand when a dollar digit is crossed, above and beyond the price sensitivity.</span></p>
 <figcaption>Figure A-2: Distribution of change in demand at dollar threshold <span id="fig:fig2-app-drops-distributions" data-label="fig:fig2-app-drops-distributions"></span></figcaption>
 </figure>
 <figure id="fig:fig4-app-Price-endings-CDFs">
 <div class="center">
-<img src="img/figA3_price-ending-cdf-by-first-digit.png" />
+<img src="img/figA3_price-ending-cdf-by-first-digit.png" alt="Figure A-3: Price endings: CDF of price endings by dollar digit" />
 </div>
 <p><span>Empirical cumulative distributions of price-endings by dollar digit. Line color represents the first digit of the price, where $2 is the darkest and $9 is the lightest. The figure shows that as prices increase, chains use fewer lower price endings.</span></p>
 <figcaption>Figure A-3: Price endings: CDF of price endings by dollar digit<span id="fig:fig4-app-Price-endings-CDFs" data-label="fig:fig4-app-Price-endings-CDFs"></span></figcaption>
 </figure>
 <figure id="fig:cdf-polynomial-fit">
 <div class="center">
-<img src="img/figA4_empirical_and_predicted_cdf_fit_example.png" />
+<img src="img/figA4_empirical_and_predicted_cdf_fit_example.png" alt="Figure A-4: Example of true CDF and fitted smooth distribution" />
 </div>
 <p><span>Circles and triangles are the empirical cumulative distribution of prices. The curve fits a logistic curve that is a 7th-degree polynomial in prices, fitted on the triangles. The polynomial parameters allow to define the unobserved cost distribution as a monotonic transformation of this smoothed price distribution.</span></p>
 <figcaption>Figure A-4: Example of true CDF and fitted smooth distribution<span id="fig:cdf-polynomial-fit" data-label="fig:cdf-polynomial-fit"></span></figcaption>
 </figure>
 <figure id="fig:fig9-app-moments-and-moments-fit">
 <div class="center">
-<img src="img/figA5_moments_and_model_fit_example.png" />
+<img src="img/figA5_moments_and_model_fit_example.png" alt="Figure A-5: Minimum distance estimation: empirical and predicted moments" />
 </div>
 <p><span>Empirical and predicted moments from a minimum distance estimation for different specifications. Each moment is share of prices in a 10-cent bin. The empirical moments are the shares of regular prices shown in grey solid bars. The predicted moments are shown in semi-transparent bars. For further details see Section 3. Sum-of-squared error values displayed on the top right corner of each panel state the goodness-of-fit for each specification.</span></p>
 <figcaption>Figure A-5: Minimum distance estimation: empirical and predicted moments<span id="fig:fig9-app-moments-and-moments-fit" data-label="fig:fig9-app-moments-and-moments-fit"></span></figcaption>
 </figure>
 <figure id="fig:fig6-app-rule-of-thumb-heterogeneity">
 <div class="center">
-<img src="img/figA6_rule_of_thumb_heterogeneity.png" />
+<img src="img/figA6_rule_of_thumb_heterogeneity.png" alt="Figure A-6: Estimates: Rule-of-thumb heterogeneity" />
 </div>
 <p><span>Estimates of pricing procedures parameters of rule-of-thumb pricing in which counterfactual prices are rounded to 99 or 49 (with 99 relative share on the right panel) with some frequency (left panel). The top row (“all”) shows the estimates from the aggregated price distribution corresponding to Table 3; subsequent rows show estimates by retail chain. Horizontal lines represent range of 2.5% and 97.5% estimates from a variety of assumptions and 300 bootstraps for each assumptions and sample.</span></p>
 <figcaption>Figure A-6: Estimates: Rule-of-thumb heterogeneity<span id="fig:fig6-app-rule-of-thumb-heterogeneity" data-label="fig:fig6-app-rule-of-thumb-heterogeneity"></span></figcaption>
 </figure>
 <figure id="fig:fig5-app-perceived-params-heterogeneity">
 <div class="center">
-<img src="img/figA7_perceived_parameters_heterogeneity.png" />
+<img src="img/figA7_perceived_parameters_heterogeneity.png" alt="Figure A-7: Estimates: perceived parameters heterogeneity" />
 </div>
 <p><span>Estimates of pricing procedures parameters of optimal pricing (left-digit bias), and of partial incorporation (left-digit bias and incorporation). The top row (“all”) shows the estimates from the aggregated price distribution corresponding to Table 3; subsequent rows show estimates by retail chain. Triangles are estimates of left-digit bias assuming full incorporation; circles are estimates of the frequency of incorporating demand-estimated left-digit bias of 0.2 into pricing; squares show estimates of both parameters—allowing for a perceived left-digit bias that is only partially incorporated into pricing. Lines represent range of 2.5% and 97.5% estimates from a variety of assumptions and 300 bootstraps for each assumptions and sample.</span></p>
 <figcaption>Figure A-7: Estimates: perceived parameters heterogeneity<span id="fig:fig5-app-perceived-params-heterogeneity" data-label="fig:fig5-app-perceived-params-heterogeneity"></span></figcaption>
 </figure>
 <figure id="fig:fig7-app-average-price-by-ldb">
 <div class="center">
-<img src="img/figA8_average_price_by_ldb.png" />
+<img src="img/figA8_average_price_by_ldb.png" alt="Figure A-8: Simulation: Relative price level by left-digit bias" />
 </div>
 <p><span>Average price of products set by an optimizing firm by the level of left-digit bias. The horizontal axis is the degree of left-digit bias, and the vertical axis is the relative price to a no-bias case, normalized to 1. Each curve represents a different price elasticity. Lower prices with higher left-digit bias represent that the dominating force is to push prices down to 99-endings versus increase in markups for interior solutions or rounding up.</span></p>
 <figcaption>Figure A-8: Simulation: Relative price level by left-digit bias<span id="fig:fig7-app-average-price-by-ldb" data-label="fig:fig7-app-average-price-by-ldb"></span></figcaption>
@@ -1277,11 +1277,11 @@ CS &amp; =A\left(\frac{\epsilon}{\epsilon+1}\hat{p}_{*}^{\epsilon+1}-p_{*}\cdot\
 <figure id="fig:fig8-app-two-product-monopolist-pricing">
 <div class="center">
 <figure>
-<img src="img/figA9a_two_products_illustration_price_schedule.png" />
+<img src="img/figA9a_two_products_illustration_price_schedule.png" alt="Two products illustration price schedule" />
 <figcaption>Two products illustration price schedule</figcaption>
 </figure>
 <figure>
-<img src="img/figA9b_two_products_illustration_NLP.png" />
+<img src="img/figA9b_two_products_illustration_NLP.png" alt="Two products illustration Next-lowest price" />
 <figcaption>Two products illustration Next-lowest price</figcaption>
 </figure>
 </div>
@@ -1290,24 +1290,24 @@ CS &amp; =A\left(\frac{\epsilon}{\epsilon+1}\hat{p}_{*}^{\epsilon+1}-p_{*}\cdot\
 </figure>
 <figure id="fig:Real-prices-on-sale-cond-probabilities">
 <div class="center">
-<img src="img/figA10_data_description_real_on_sale_nielsen.png" />
+<img src="img/figA10_data_description_real_on_sale_nielsen.png" alt="Figure A-10: Data description: “real” and “on-sale” by last digit of observed price" />
 </div>
 <p><span>The figure shows the shares of observed prices that are to-the-cent (left) and on-sale (right), conditional on the last digit of the (rounded to the cent) price. For example, on the left, prices ending with 9 are 94 percent to-the-cent while 2-ending prices are to-the-cent in 21 percent of observations. Meaning, for 79 percent of observed 2-ending rounded price, the observation represents a mixture of several prices. On the right, an observation is on-sale if the actual price is lower than the regular price. A 9-ending price is on-sale 17 percent of the time, while a 0-ending price is on-sale for 66 percent of these observations.</span></p>
 <figcaption>Figure A-10: Data description: “real” and “on-sale” by last digit of observed price <span id="fig:Real-prices-on-sale-cond-probabilities" data-label="fig:Real-prices-on-sale-cond-probabilities"></span></figcaption>
 </figure>
 <figure id="fig:fig3-app-HMS-correlations">
-<img src="img/figA11_hms_correlates.png" />
+<img src="img/figA11_hms_correlates.png" alt="Figure A-11: Bias Heterogeneity: Correlates of product and clientele characteristics with left-digt bias" />
 <p>The figures show the correlation between product-level left-digit bias estimates and underlying characteristics of the product and its clientele. Product-level estimates are averaged in 50 equally sized bins of the horizontal axis. In each facet, the horizontal axis is the characteristic variable, and the vertical axis is estimated left-digit bias. Data on clientele characteristics are calculated from NielsenIQ consumer panel.</p>
 <p>Clockwise from top-left: panels show the association with education of heads of product-purchasing households (standardized across households); log of purchasing households income; log of number of units of a product purchased in a single shopping trip; and the log average product price. Further details in Appendix Section F.</p>
 <figcaption>Figure A-11: Bias Heterogeneity: Correlates of product and clientele characteristics with left-digt bias<span id="fig:fig3-app-HMS-correlations" data-label="fig:fig3-app-HMS-correlations"></span></figcaption>
 </figure>
 <figure id="fig:fig10-app-demand-supply-estimated-elastictiy-and-thetas">
 <figure>
-<img src="img/figA12a_demand_vs_supply_thetas_elasticity_estimated.png" />
+<img src="img/figA12a_demand_vs_supply_thetas_elasticity_estimated.png" alt="Estimated left-digit-bias" />
 <figcaption>Estimated left-digit-bias</figcaption>
 </figure>
 <figure>
-<img src="img/figA12b_demand_vs_supply_thetas_elasticity_estimated.png" />
+<img src="img/figA12b_demand_vs_supply_thetas_elasticity_estimated.png" alt="Estimated elasticity" />
 <figcaption>Estimated elasticity</figcaption>
 </figure>
 <p><span>Estimates of chain-level perceived left-digit bias (panel A) and perceived price elasticity (panel B) by chains against their actual demand estimated values. Dashed line represents 45-degree line. Vertical gray lines represent range of 2.5% to 97.5% estimates under different assumptions and 300 bootstraps of the sample for each assumption. Unlike the estimates assuming a fixed elasticity level (Appendix Figure A-7), left-digit bias and elasticity are weakly separable. While we cannot reject that left-digit bias estimates here are correct, it requires unreasonable perceived elasticity.</span></p>
