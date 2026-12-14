@@ -68,8 +68,9 @@
   "doi": "10.1287/mksc.2023.0373",
   "publisher_url": "https://pubsonline.informs.org/doi/full/10.1287/mksc.2023.0373",
   "note": "Winner, EC 2023 Exemplary Empirical Paper; Boston University Platform Symposium 2023 best paper award.",
-  "pdf": null,
-  "abstract": "How does choice architecture used during data collection influence the quality of collected data in terms of volume (how many people share) and representativeness (who shares data)? To answer this question, we run a large-scale choice experiment to elicit consumers' valuation for their Facebook data while randomizing two common choice frames: default and price anchor. An opt-out default decreases valuations by 22% compared to opt-in, while a $0–50 price anchor decreases valuations by 37% compared to a $50–100 anchor. Moreover, some consumer segments are influenced by frames more while having lower average privacy valuations. As a result, conventional frame optimization practices that aim to maximize data volume can exacerbate bias and lower data quality. We demonstrate the magnitude of this volume-bias trade-off in our data and provide a framework to inform optimal choice architecture design."
+  "pdf": "lin-strulov-shlain-2025-choice-architecture-privacy-valuations.pdf",
+  "abstract": "How does choice architecture used during data collection influence the quality of collected data in terms of volume (how many people share) and representativeness (who shares data)? To answer this question, we run a large-scale choice experiment to elicit consumers' valuation for their Facebook data while randomizing two common choice frames: default and price anchor. An opt-out default decreases valuations by 22% compared to opt-in, while a $0–50 price anchor decreases valuations by 37% compared to a $50–100 anchor. Moreover, some consumer segments are influenced by frames more while having lower average privacy valuations. As a result, conventional frame optimization practices that aim to maximize data volume can exacerbate bias and lower data quality. We demonstrate the magnitude of this volume-bias trade-off in our data and provide a framework to inform optimal choice architecture design.",
+  "fulltext": true
  },
  {
   "slug": "learning-limitations-heuristic-pricing",

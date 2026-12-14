@@ -21,6 +21,7 @@ const stripComments = s => s.replace(/(^|[^\\])%.*$/gm, '$1');
 const matchBrace = (s, i) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === '\\') { j++; continue; } if (s[j] === '{') d++; else if (s[j] === '}' && --d === 0) return j; } return -1; };
 const inline = (s, base, depth = 0) => depth > 5 ? s : s.replace(/\\(?:input|include)\{([^}]+)\}/g, (m, f) => {
   for (const c of [f, f + '.tex']) { const p = path.join(base, c); if (fs.existsSync(p) && fs.statSync(p).isFile()) return inline(stripComments(fs.readFileSync(p, 'utf8')), base, depth + 1); }
+  if (/glyphtounicode/.test(f)) return '';
   console.warn('missing input:', f); return `\\textbf{[Table or section omitted in the HTML conversion: see the PDF.]}`;
 });
 
@@ -65,6 +66,7 @@ for (let i; (i = tex.search(/\\(makecell|shortstack)(\[[^\]]*\])?\{/)) >= 0;) { 
   const o = tex.indexOf('{', i), c = matchBrace(tex, o); if (c < 0) break;
   tex = tex.slice(0, i) + tex.slice(o + 1, c).replace(/\\\\/g, ' ') + tex.slice(c + 1);
 }
+tex = tex.replace(/\\(textit|emph|textbf)\{(\s*\\begin\{(?:itemize|enumerate)\})/g, '{$2');   // pandoc cannot parse a list inside an inline font command
 const nTabular = (tex.match(/\\begin\{tabular[x*]?\}/g) || []).length;
 
 // --- number captions from the .aux (pandoc does not number floats)
